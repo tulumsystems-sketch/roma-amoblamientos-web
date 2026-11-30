@@ -1,33 +1,265 @@
 ---
-// Sección Hero - Sprint 0 (Estructura vacía)
+// src/components/Hero.astro
+// Barrido lateral en GSAP y entrada lenta de texto y botón por escena recién al terminar de entrar la imagen
+
+const heroScenes = [
+  {
+    id: "cocina",
+    label: "Cocinas",
+    title: "Mobiliario a medida con precisión y calidez.",
+    subtitle: "Diseño, fabricación e instalación de amoblamientos pensados para cada espacio.",
+    ctaLabel: "Solicitar presupuesto",
+    ctaHref: "#contacto",
+    imageUrl: "/images/hero/hero1.jpg",
+  },
+  {
+    id: "comedor",
+    label: "Ambientes",
+    title: "Arquitectura interior hecha a tu medida.",
+    subtitle: "Terminaciones cuidadas y soluciones funcionales para hogares y proyectos exigentes.",
+    ctaLabel: "Ver trabajos",
+    ctaHref: "#trabajos",
+    imageUrl: "/images/hero/hero2.jpg",
+  },
+];
+
+const initialScene = heroScenes[0];
 ---
 
-<section id="inicio" class="border-b border-neutral-200 bg-white py-20 sm:py-28">
-  <div class="mx-auto max-w-6xl px-4 sm:px-6">
-    <div class="max-w-2xl rounded-xl border border-dashed border-neutral-300 bg-neutral-50 p-8">
-      <span class="inline-block rounded bg-neutral-200 px-2.5 py-1 text-xs font-medium text-neutral-700">
-        [SECCIÓN: HERO / PORTADA]
-      </span>
-      <h1 class="mt-4 text-3xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
-        Roma Amoblamiento — Muebles a medida en San Juan
-      </h1>
-      <p class="mt-4 text-base text-neutral-600">
-        [A CONFIRMAR: Subtítulo con propuesta de valor y CTA principal a WhatsApp]
-      </p>
-      <div class="mt-6 flex flex-wrap gap-3">
-        <a
-          href="#contacto"
-          class="rounded-md bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white"
+<section
+  id="inicio"
+  data-hero-root
+  data-scenes={JSON.stringify(heroScenes)}
+  data-interval="3.8"
+  class="relative flex min-h-screen w-full items-end overflow-hidden bg-neutral-950 pt-16 text-white sm:items-center"
+>
+  <!-- Capas de imagen controladas íntegramente por GSAP -->
+  <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-neutral-950">
+    <img
+      data-hero-current
+      src={heroScenes[0].imageUrl}
+      alt={heroScenes[0].title}
+      class="absolute inset-0 h-full w-full object-cover object-center opacity-85 will-change-transform"
+    />
+    <img
+      data-hero-next
+      src={heroScenes[1]?.imageUrl ?? heroScenes[0].imageUrl}
+      alt={heroScenes[1]?.title ?? heroScenes[0].title}
+      class="absolute inset-0 h-full w-full object-cover object-center opacity-85 will-change-transform"
+    />
+
+    <!-- Degradado de contraste sobre la imagen -->
+    <div
+      class="absolute inset-0 z-10"
+      style="background: linear-gradient(to top, rgba(10, 10, 10, 0.88) 0%, rgba(10, 10, 10, 0.45) 55%, rgba(10, 10, 10, 0.28) 100%);"
+    ></div>
+  </div>
+
+  <!-- Contenido principal -->
+  <div class="relative z-20 mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+    <div class="max-w-xl">
+      <div data-hero-scene-text class="opacity-0 will-change-transform">
+        <h1
+          data-hero-title
+          class="text-3xl font-medium leading-tight tracking-tight text-white sm:text-5xl sm:leading-[1.12]"
         >
-          Pedir presupuesto [A CONFIRMAR]
-        </a>
-        <a
-          href="#trabajos"
-          class="rounded-md border border-neutral-300 bg-white px-5 py-2.5 text-sm font-medium text-neutral-700"
+          {initialScene.title}
+        </h1>
+
+        <p
+          data-hero-subtitle
+          class="mt-4 max-w-md text-sm font-normal leading-relaxed text-neutral-300 sm:text-base"
         >
-          Ver trabajos
+          {initialScene.subtitle}
+        </p>
+      </div>
+
+      <div data-hero-cta class="mt-8 flex flex-wrap items-center gap-3.5 opacity-0 will-change-transform">
+        <a
+          data-hero-cta-link
+          href={initialScene.ctaHref}
+          class="inline-flex items-center justify-center rounded-md border border-white/80 bg-white px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-neutral-950 transition hover:bg-neutral-200"
+        >
+          {initialScene.ctaLabel}
         </a>
       </div>
     </div>
   </div>
 </section>
+
+<script>
+  import gsap from "gsap";
+
+  interface HeroScene {
+    id: string;
+    label: string;
+    title: string;
+    subtitle: string;
+    ctaLabel: string;
+    ctaHref: string;
+    imageUrl: string;
+  }
+
+  const heroRoots = document.querySelectorAll<HTMLElement>("[data-hero-root]");
+
+  heroRoots.forEach((root) => {
+    const rawScenes = root.dataset.scenes;
+    if (!rawScenes) return;
+
+    const scenes: HeroScene[] = JSON.parse(rawScenes);
+    if (scenes.length === 0) return;
+
+    const intervalSeconds = Number(root.dataset.interval) || 3.8;
+    const currentImg = root.querySelector<HTMLImageElement>("[data-hero-current]");
+    const nextImg = root.querySelector<HTMLImageElement>("[data-hero-next]");
+    const sceneTextEl = root.querySelector<HTMLElement>("[data-hero-scene-text]");
+    const titleEl = root.querySelector<HTMLElement>("[data-hero-title]");
+    const subtitleEl = root.querySelector<HTMLElement>("[data-hero-subtitle]");
+    const ctaEl = root.querySelector<HTMLElement>("[data-hero-cta]");
+    const ctaLinkEl = root.querySelector<HTMLAnchorElement>("[data-hero-cta-link]");
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const revealContentSlowly = () => {
+      const targets = [sceneTextEl, ctaEl].filter(Boolean);
+      if (targets.length === 0) return;
+
+      if (prefersReducedMotion) {
+        gsap.set(targets, { opacity: 1, y: 0 });
+        return;
+      }
+
+      gsap.fromTo(
+        targets,
+        { opacity: 0, y: 12 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 1.25,
+          stagger: 0.16,
+          ease: "power2.out",
+          clearProps: "transform",
+        }
+      );
+    };
+
+    // Entrada inicial: primero entra la imagen y recién al terminar entran lentamente texto y botón
+    if (currentImg && !prefersReducedMotion) {
+      gsap.fromTo(
+        currentImg,
+        { xPercent: 12, opacity: 0 },
+        {
+          xPercent: 0,
+          opacity: 0.85,
+          duration: 1.15,
+          ease: "power2.out",
+          clearProps: "transform",
+          onComplete: () => {
+            revealContentSlowly();
+          },
+        }
+      );
+    } else {
+      revealContentSlowly();
+    }
+
+    if (scenes.length <= 1 || !currentImg || !nextImg || prefersReducedMotion) return;
+
+    let currentIndex = 0;
+    let isSliding = false;
+    let wipeTl: gsap.core.Timeline | null = null;
+
+    scenes.forEach((s) => {
+      const preloader = new Image();
+      preloader.src = s.imageUrl;
+    });
+
+    gsap.set(currentImg, { xPercent: 0, zIndex: 1 });
+    gsap.set(nextImg, { xPercent: 100, zIndex: 2 });
+
+    const runLateralWipe = async () => {
+      if (isSliding) return;
+      isSliding = true;
+
+      const nextIndex = (currentIndex + 1) % scenes.length;
+      const nextScene = scenes[nextIndex];
+
+      wipeTl?.kill();
+
+      if (nextImg.src !== new URL(nextScene.imageUrl, window.location.origin).href) {
+        nextImg.src = nextScene.imageUrl;
+      }
+      nextImg.alt = nextScene.title;
+
+      try {
+        if (typeof nextImg.decode === "function") {
+          await nextImg.decode();
+        }
+      } catch {
+        // Si decode falla en algún navegador, continuamos de todos modos
+      }
+
+      gsap.set(currentImg, { xPercent: 0, zIndex: 1 });
+      gsap.set(nextImg, { xPercent: 100, zIndex: 2 });
+
+      wipeTl = gsap.timeline({
+        onComplete: () => {
+          currentIndex = nextIndex;
+          currentImg.src = nextScene.imageUrl;
+          currentImg.alt = nextScene.title;
+
+          gsap.set(currentImg, { xPercent: 0, zIndex: 1 });
+          gsap.set(nextImg, { xPercent: 100, zIndex: 2 });
+          isSliding = false;
+
+          // Recién cuando la imagen terminó de entrar, actualizamos y animamos lentamente texto y botón
+          if (titleEl) titleEl.textContent = nextScene.title;
+          if (subtitleEl) subtitleEl.textContent = nextScene.subtitle;
+          if (ctaLinkEl) {
+            ctaLinkEl.textContent = nextScene.ctaLabel;
+            ctaLinkEl.href = nextScene.ctaHref;
+          }
+          revealContentSlowly();
+        },
+      });
+
+      // Al iniciar el barrido, texto y botón salientes se desvanecen suavemente; la imagen completa su recorrido primero
+      wipeTl
+        .to(
+          [sceneTextEl, ctaEl].filter(Boolean),
+          {
+            opacity: 0,
+            y: -6,
+            duration: 0.45,
+            ease: "power2.in",
+          },
+          0
+        )
+        .to(
+          currentImg,
+          {
+            xPercent: -100,
+            duration: 1.75,
+            ease: "power2.inOut",
+          },
+          0
+        )
+        .to(
+          nextImg,
+          {
+            xPercent: 0,
+            duration: 1.75,
+            ease: "power2.inOut",
+          },
+          0
+        );
+    };
+
+    const timer = window.setInterval(runLateralWipe, intervalSeconds * 1500);
+
+    window.addEventListener("beforeunload", () => {
+      window.clearInterval(timer);
+      wipeTl?.kill();
+    });
+  });
+</script>
