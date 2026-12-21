@@ -1,0 +1,283 @@
+---
+// src/components/ProjectArt.astro
+// Arte SVG paramétrico en estilo plano técnico para los proyectos de la galería.
+// Placeholder elegante hasta contar con fotos reales.
+
+import type { ArtTone, ArtVariant, ArtView } from "../data/proyectos";
+
+interface Props {
+  id: string;
+  variant: ArtVariant;
+  view: ArtView;
+  tone: ArtTone;
+  class?: string;
+}
+
+const { id, variant, view, tone, class: className = "" } = Astro.props;
+
+interface Stroke {
+  d: string;
+  o?: number;
+  w?: number;
+  dash?: boolean;
+}
+
+interface CircleSpec {
+  cx: number;
+  cy: number;
+  r: number;
+  o?: number;
+  w?: number;
+  dash?: boolean;
+}
+
+const tones: Record<ArtTone, { bg: string; line: string }> = {
+  ink: { bg: "bg-[#17110c]", line: "text-sand/80" },
+  brown: { bg: "bg-brown", line: "text-sand" },
+  cream: { bg: "bg-cream", line: "text-brown" },
+};
+
+const elevation = (v: ArtVariant) => {
+  const s: Stroke[] = [
+    { d: "M110 52h260M110 46v12M370 46v12", o: 0.4 },
+    { d: "M88 80v220M82 80h12M82 300h12", o: 0.4 },
+    { d: "M70 300h340", o: 0.22 },
+  ];
+  const c: CircleSpec[] = [];
+
+  if (v === "cocina") {
+    s.push(
+      { d: "M110 80h260v64H110Z" },
+      { d: "M175 80v64M240 80v64M305 80v64", o: 0.5 },
+      { d: "M168 136v-7M233 136v-7M298 136v-7M363 136v-7", o: 0.6 },
+      { d: "M110 190h260" },
+      { d: "M110 190h260v110H110Z" },
+      { d: "M175 190v110M240 190v110M305 190v110", o: 0.5 },
+      { d: "M110 240h260", o: 0.35 },
+      { d: "M140 215h28M205 215h28M270 215h28M335 215h28", o: 0.7 },
+      { d: "M140 265h28M205 265h28M270 265h28M335 265h28", o: 0.7 }
+    );
+  }
+
+  if (v === "placard") {
+    s.push(
+      { d: "M110 80h260v220H110Z" },
+      { d: "M197 80v220M283 80v220", o: 0.55 },
+      { d: "M186 168v26M272 168v26M358 168v26", o: 0.7 }
+    );
+  }
+
+  if (v === "vestidor") {
+    s.push(
+      { d: "M110 80h260v220H110Z" },
+      { d: "M110 150h260M110 220h260", o: 0.5 },
+      { d: "M240 80v220", o: 0.5 },
+      { d: "M125 122h95", o: 0.35, dash: true },
+      { d: "M240 176h130M240 208h130", o: 0.4 },
+      { d: "M295 192h26", o: 0.65 },
+      { d: "M125 268h95", o: 0.35 }
+    );
+    c.push(
+      { cx: 145, cy: 140, r: 6, o: 0.5 },
+      { cx: 168, cy: 140, r: 6, o: 0.5 },
+      { cx: 191, cy: 140, r: 6, o: 0.5 }
+    );
+  }
+
+  if (v === "vanitory") {
+    s.push(
+      { d: "M100 200h280", o: 0.2 },
+      { d: "M140 200h200v100H140Z" },
+      { d: "M240 200v100", o: 0.5 },
+      { d: "M224 250H210M256 250H270", o: 0.7 },
+      { d: "M240 176v24", o: 0.35 }
+    );
+    c.push({ cx: 240, cy: 122, r: 54, o: 0.5 }, { cx: 240, cy: 122, r: 44, o: 0.22 });
+  }
+
+  if (v === "mueble") {
+    s.push(
+      { d: "M90 210h300v90H90Z" },
+      { d: "M180 210v90M300 210v90", o: 0.5 },
+      { d: "M90 255h300", o: 0.3 },
+      { d: "M140 232h30M330 232h30", o: 0.65 },
+      { d: "M170 110h140v72H170Z", o: 0.55 },
+      { d: "M240 182v28", o: 0.3 }
+    );
+  }
+
+  s.push({ d: "M352 300h36M352 282v36", o: 0.2 });
+  c.push({ cx: 370, cy: 300, r: 16, o: 0.5 });
+
+  return { s, c };
+};
+
+const planta = (v: ArtVariant) => {
+  const s: Stroke[] = [
+    { d: "M100 46h280M100 40v12M380 40v12", o: 0.4 },
+    { d: "M76 70v220M70 70h12M70 290h12", o: 0.4 },
+  ];
+  const c: CircleSpec[] = [];
+
+  if (v === "cocina") {
+    s.push(
+      { d: "M100 70h280v70H180v150H100Z" },
+      { d: "M380 290A60 60 0 0 1 320 230", o: 0.22 },
+      { d: "M320 93v-8", o: 0.5 }
+    );
+    c.push(
+      { cx: 320, cy: 105, r: 12, o: 0.6 },
+      { cx: 120, cy: 212, r: 8, o: 0.5 },
+      { cx: 152, cy: 212, r: 8, o: 0.5 },
+      { cx: 120, cy: 244, r: 8, o: 0.5 },
+      { cx: 152, cy: 244, r: 8, o: 0.5 }
+    );
+  }
+
+  if (v === "placard") {
+    s.push(
+      { d: "M130 60h220v240H130Z" },
+      { d: "M240 60v240", o: 0.25, dash: true },
+      { d: "M150 80v200M330 80v200", o: 0.18, dash: true },
+      { d: "M240 300A70 70 0 0 1 310 230", o: 0.22 },
+      { d: "M240 300A70 70 0 0 0 170 230", o: 0.22 }
+    );
+  }
+
+  if (v === "vestidor") {
+    s.push(
+      { d: "M100 70h280v60H320v100H160V130H100Z" },
+      { d: "M190 160h100v60H190Z" }
+    );
+    c.push({ cx: 240, cy: 190, r: 9, o: 0.3, dash: true });
+  }
+
+  if (v === "vanitory") {
+    s.push(
+      { d: "M100 66h280", o: 0.25, dash: true },
+      { d: "M100 80h280v60H100Z" }
+    );
+    c.push(
+      { cx: 185, cy: 110, r: 16, o: 0.55 },
+      { cx: 185, cy: 110, r: 10, o: 0.25, dash: true },
+      { cx: 295, cy: 110, r: 16, o: 0.55 },
+      { cx: 295, cy: 110, r: 10, o: 0.25, dash: true }
+    );
+  }
+
+  if (v === "mueble") {
+    s.push(
+      { d: "M110 80h260v200H110Z" },
+      { d: "M110 120h260", o: 0.18, dash: true },
+      { d: "M110 280h260", o: 0.5 }
+    );
+    c.push({ cx: 240, cy: 280, r: 6, o: 0.45 });
+  }
+
+  return { s, c };
+};
+
+const axonometrico = () => {
+  const s: Stroke[] = [
+    { d: "M240 30v300", o: 0.16, dash: true },
+    { d: "M120 56v250M114 56h12M114 306h12", o: 0.4 },
+    { d: "M150 96 214 56h140l-64 40Z" },
+    { d: "M150 96v10h140v-10", o: 0.7 },
+    { d: "M290 96l64-40v10l-64 40", o: 0.7 },
+    { d: "M158 150h132v104H158Z" },
+    { d: "M158 150 222 110h132l-64 40Z", o: 0.75 },
+    { d: "M290 150l64-40v104l-64 40", o: 0.75 },
+    { d: "M158 188h132M158 222h132", o: 0.45 },
+    { d: "M224 222v32", o: 0.45 },
+    { d: "M166 306 230 266h124l-64 40Z" },
+    { d: "M166 306v10h124v-10", o: 0.7 },
+    { d: "M290 306l64-40v10l-64 40", o: 0.7 },
+    { d: "M342 56h24M354 44v24", o: 0.22 },
+  ];
+  const c: CircleSpec[] = [{ cx: 354, cy: 56, r: 16, o: 0.5 }];
+  return { s, c };
+};
+
+const detalle = () => {
+  const s: Stroke[] = [
+    { d: "M120 180h220M230 70v220", o: 0.14, dash: true },
+    { d: "M330 56h74v74", o: 0.4 },
+    { d: "M344 70h46v46", o: 0.18 },
+    { d: "M62 300l28-28M76 312l34-34M92 324l38-38", o: 0.2 },
+    { d: "M312 128 360 96", o: 0.28 },
+    { d: "M110 330h120M110 326v8M170 326v8M230 326v8", o: 0.35 },
+  ];
+  const c: CircleSpec[] = [
+    { cx: 230, cy: 180, r: 92, o: 0.55 },
+    { cx: 230, cy: 180, r: 64, o: 0.25, dash: true },
+    { cx: 230, cy: 180, r: 12, o: 0.75 },
+    { cx: 230, cy: 122, r: 5, o: 0.55 },
+    { cx: 288, cy: 180, r: 5, o: 0.55 },
+    { cx: 230, cy: 238, r: 5, o: 0.55 },
+    { cx: 172, cy: 180, r: 5, o: 0.55 },
+  ];
+  return { s, c };
+};
+
+const builders: Record<ArtView, () => { s: Stroke[]; c: CircleSpec[] }> = {
+  elevacion: () => elevation(variant),
+  planta: () => planta(variant),
+  axonometrico,
+  detalle,
+};
+
+const { s: strokes, c: circles } = builders[view]();
+const toneStyles = tones[tone];
+const patternId = `proj-grid-${id}-${view}`;
+---
+
+<div class={`absolute inset-0 ${toneStyles.bg} ${className}`}>
+  <svg
+    viewBox="0 0 480 360"
+    fill="none"
+    preserveAspectRatio="xMidYMid slice"
+    class={`h-full w-full ${toneStyles.line}`}
+    aria-hidden="true"
+  >
+    <defs>
+      <pattern id={patternId} width="32" height="32" patternUnits="userSpaceOnUse">
+        <path
+          d="M32 0H0V32"
+          stroke="currentColor"
+          stroke-width="0.6"
+          stroke-opacity="0.09"
+        />
+      </pattern>
+    </defs>
+
+    <rect width="480" height="360" fill={`url(#${patternId})`} />
+
+    {
+      strokes.map((stroke) => (
+        <path
+          d={stroke.d}
+          stroke="currentColor"
+          stroke-width={stroke.w ?? 1.2}
+          stroke-opacity={stroke.o ?? 0.85}
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-dasharray={stroke.dash ? "4 7" : undefined}
+        />
+      ))
+    }
+
+    {
+      circles.map((circle) => (
+        <circle
+          cx={circle.cx}
+          cy={circle.cy}
+          r={circle.r}
+          stroke="currentColor"
+          stroke-width={circle.w ?? 1.2}
+          stroke-opacity={circle.o ?? 0.85}
+          stroke-dasharray={circle.dash ? "4 7" : undefined}
+        />
+      ))
+    }
+  </svg>
+</div>

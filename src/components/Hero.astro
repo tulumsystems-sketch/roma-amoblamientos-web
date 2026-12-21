@@ -1,0 +1,466 @@
+---
+// src/components/Hero.astro
+// Hero cinematográfico: barrido lateral GSAP, textos enmascarados, navegación de escenas y progreso
+
+const heroScenes = [
+  {
+    id: "cocina",
+    label: "Cocinas",
+    titleLead: "Mobiliario a medida",
+    titleAccent: "con precisión y calidez.",
+    subtitle:
+      "Diseño, fabricación e instalación de amoblamientos pensados para cada espacio.",
+    ctaLabel: "Solicitar presupuesto",
+    ctaHref: "#contacto",
+    imageUrl: "/images/hero/hero1.jpg",
+  },
+  {
+    id: "ambientes",
+    label: "Ambientes",
+    titleLead: "Arquitectura interior",
+    titleAccent: "hecha a tu medida.",
+    subtitle:
+      "Terminaciones cuidadas y soluciones funcionales para hogares y proyectos exigentes.",
+    ctaLabel: "Ver trabajos",
+    ctaHref: "#trabajos",
+    imageUrl: "/images/hero/hero2.jpg",
+  },
+];
+
+const initialScene = heroScenes[0];
+---
+
+<section
+  id="inicio"
+  data-hero-root
+  data-scenes={JSON.stringify(heroScenes)}
+  data-interval="5.5"
+  class="relative flex min-h-screen w-full items-end overflow-hidden bg-ink text-white"
+>
+  <!-- Imágenes controladas por GSAP -->
+  <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-ink">
+    <img
+      data-hero-current
+      src={heroScenes[0].imageUrl}
+      alt={`${heroScenes[0].titleLead} ${heroScenes[0].titleAccent}`}
+      class="absolute inset-0 h-full w-full object-cover object-center opacity-0 will-change-transform"
+    />
+    <img
+      data-hero-next
+      src={heroScenes[1]?.imageUrl ?? heroScenes[0].imageUrl}
+      alt={`${heroScenes[1]?.titleLead ?? heroScenes[0].titleLead}`}
+      class="absolute inset-0 h-full w-full object-cover object-center will-change-transform"
+    />
+
+    <div
+      class="absolute inset-0 z-10 bg-gradient-to-t from-ink via-ink/55 to-ink/40"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="absolute inset-0 z-10 bg-gradient-to-r from-ink/90 via-ink/40 to-transparent"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="absolute inset-x-0 bottom-0 z-10 h-48 bg-gradient-to-t from-ink to-transparent"
+      aria-hidden="true"
+    ></div>
+  </div>
+
+  <!-- Etiqueta vertical lateral -->
+  <div class="absolute right-7 top-1/2 z-20 hidden -translate-y-1/2 xl:block" aria-hidden="true">
+    <span
+      class="block text-[10px] uppercase tracking-[0.42em] text-white/35 [writing-mode:vertical-rl]"
+    >
+      San Juan · Argentina
+    </span>
+  </div>
+
+  <!-- Contenido principal -->
+  <div class="relative z-20 mx-auto w-full max-w-7xl px-4 pb-36 pt-32 sm:px-6 sm:pb-44 lg:pb-40">
+    <div data-hero-copy class="max-w-3xl opacity-0">
+      <div data-hero-eyebrow class="flex items-center gap-3">
+        <span class="h-px w-10 bg-brown-light"></span>
+        <span class="text-[11px] font-medium uppercase tracking-[0.3em] text-sand">
+          Muebles a medida · San Juan
+        </span>
+      </div>
+
+      <h1 class="mt-7 text-4xl font-medium leading-[1.02] tracking-tight sm:text-6xl lg:text-[4.8rem]">
+        <span class="block overflow-hidden pb-[0.06em]">
+          <span data-hero-title-lead class="block will-change-transform">
+            {initialScene.titleLead}
+          </span>
+        </span>
+        <span class="block overflow-hidden pb-[0.1em]">
+          <span
+            data-hero-title-accent
+            class="block font-serif italic text-sand will-change-transform"
+          >
+            {initialScene.titleAccent}
+          </span>
+        </span>
+      </h1>
+
+      <p
+        data-hero-subtitle
+        class="mt-6 max-w-lg text-sm leading-relaxed text-white/65 sm:text-base"
+      >
+        {initialScene.subtitle}
+      </p>
+
+      <div data-hero-cta class="mt-9 flex flex-wrap items-center gap-4">
+        <a
+          data-hero-cta-link
+          href={initialScene.ctaHref}
+          class="group inline-flex items-center gap-3 rounded-full bg-sand px-7 py-3.5 text-[12px] font-medium tracking-[0.05em] text-ink transition hover:bg-white"
+        >
+          <span data-hero-cta-label>{initialScene.ctaLabel}</span>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
+
+        <a
+          href="#servicios"
+          class="group inline-flex items-center gap-3 rounded-full border border-white/15 px-7 py-3.5 text-[12px] font-normal tracking-[0.05em] text-white/80 transition hover:border-sand/50 hover:text-sand"
+        >
+          Conocé el proceso
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra inferior: escenas, progreso y explorar -->
+  <div class="absolute inset-x-0 bottom-0 z-30 border-t border-white/10 bg-ink/40 backdrop-blur-md">
+    <div
+      class="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-6"
+    >
+      <div class="flex items-center gap-6 sm:gap-9">
+        {
+          heroScenes.map((scene, index) => (
+            <button
+              type="button"
+              data-hero-go={index}
+              data-active={index === 0 ? "true" : "false"}
+              class="group flex cursor-pointer items-center gap-3 text-left"
+              aria-label={`Ver escena ${scene.label}`}
+            >
+              <span class="text-[10px] font-semibold tracking-[0.2em] text-white/30 transition-colors group-hover:text-white/60 group-data-[active=true]:text-sand">
+                0{index + 1}
+              </span>
+              <span class="flex flex-col">
+                <span class="text-[11px] font-medium uppercase tracking-[0.2em] text-white/40 transition-colors group-hover:text-white/70 group-data-[active=true]:text-white">
+                  {scene.label}
+                </span>
+                <span
+                  data-hero-nav-line
+                  class="mt-1.5 h-px w-full origin-left scale-x-0 bg-sand transition-transform duration-500 group-data-[active=true]:scale-x-100"
+                ></span>
+              </span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="hidden flex-1 items-center gap-4 px-6 md:flex">
+        <span
+          data-hero-counter
+          class="text-[10px] tabular-nums tracking-[0.2em] text-white/40"
+        >
+          01 / 02
+        </span>
+        <div class="h-px flex-1 overflow-hidden bg-white/15">
+          <div
+            data-hero-progress
+            class="h-px w-full origin-left scale-x-0 bg-sand"
+          ></div>
+        </div>
+      </div>
+
+      <a
+        href="#servicios"
+        class="group hidden items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-white/50 transition hover:text-sand sm:flex"
+      >
+        Explorar
+        <span
+          class="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 transition group-hover:border-sand/50"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            class="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-0.5"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M6 13l6 6 6-6" />
+          </svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import gsap from "gsap";
+
+  interface HeroScene {
+    id: string;
+    label: string;
+    titleLead: string;
+    titleAccent: string;
+    subtitle: string;
+    ctaLabel: string;
+    ctaHref: string;
+    imageUrl: string;
+  }
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const heroRoots = document.querySelectorAll<HTMLElement>("[data-hero-root]");
+
+  heroRoots.forEach((root) => {
+    const rawScenes = root.dataset.scenes;
+    if (!rawScenes) return;
+
+    const scenes: HeroScene[] = JSON.parse(rawScenes);
+    if (scenes.length === 0) return;
+
+    const intervalMs = (Number(root.dataset.interval) || 5.5) * 1000;
+
+    const currentImg = root.querySelector<HTMLImageElement>("[data-hero-current]");
+    const nextImg = root.querySelector<HTMLImageElement>("[data-hero-next]");
+    const copyEl = root.querySelector<HTMLElement>("[data-hero-copy]");
+    const leadEl = root.querySelector<HTMLElement>("[data-hero-title-lead]");
+    const accentEl = root.querySelector<HTMLElement>("[data-hero-title-accent]");
+    const subtitleEl = root.querySelector<HTMLElement>("[data-hero-subtitle]");
+    const ctaEl = root.querySelector<HTMLElement>("[data-hero-cta]");
+    const ctaLinkEl = root.querySelector<HTMLAnchorElement>("[data-hero-cta-link]");
+    const ctaLabelEl = root.querySelector<HTMLElement>("[data-hero-cta-label]");
+    const progressEl = root.querySelector<HTMLElement>("[data-hero-progress]");
+    const counterEl = root.querySelector<HTMLElement>("[data-hero-counter]");
+    const navButtons = root.querySelectorAll<HTMLButtonElement>("[data-hero-go]");
+
+    if (!currentImg || !nextImg) return;
+
+    const titleEls = [leadEl, accentEl].filter((el): el is HTMLElement => Boolean(el));
+    const fadeEls = [subtitleEl, ctaEl].filter((el): el is HTMLElement => Boolean(el));
+
+    let currentIndex = 0;
+    let isSliding = false;
+    let autoplayTween: gsap.core.Tween | null = null;
+
+    const pad = (value: number) => String(value).padStart(2, "0");
+
+    const setActiveNav = (index: number) => {
+      navButtons.forEach((button, buttonIndex) => {
+        button.dataset.active = String(buttonIndex === index);
+      });
+      if (counterEl) {
+        counterEl.textContent = `${pad(index + 1)} / ${pad(scenes.length)}`;
+      }
+    };
+
+    const updateSceneContent = (scene: HeroScene) => {
+      if (leadEl) leadEl.textContent = scene.titleLead;
+      if (accentEl) accentEl.textContent = scene.titleAccent;
+      if (subtitleEl) subtitleEl.textContent = scene.subtitle;
+      if (ctaLabelEl) ctaLabelEl.textContent = scene.ctaLabel;
+      if (ctaLinkEl) ctaLinkEl.href = scene.ctaHref;
+      setActiveNav(scenes.indexOf(scene));
+    };
+
+    const revealSceneText = () => {
+      if (prefersReducedMotion) return;
+
+      if (titleEls.length > 0) {
+        gsap.fromTo(
+          titleEls,
+          { yPercent: 120 },
+          {
+            yPercent: 0,
+            duration: 0.95,
+            ease: "power3.out",
+            stagger: 0.1,
+          }
+        );
+      }
+
+      if (fadeEls.length > 0) {
+        gsap.fromTo(
+          fadeEls,
+          { opacity: 0, y: 16 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.7,
+            ease: "power2.out",
+            stagger: 0.08,
+            delay: 0.12,
+          }
+        );
+      }
+    };
+
+    const queueAutoplay = () => {
+      autoplayTween?.kill();
+
+      if (prefersReducedMotion || scenes.length <= 1 || !progressEl) return;
+
+      autoplayTween = gsap.fromTo(
+        progressEl,
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          duration: intervalMs / 1000,
+          ease: "none",
+          onComplete: () => {
+            runWipe((currentIndex + 1) % scenes.length);
+          },
+        }
+      );
+    };
+
+    const runWipe = (nextIndex: number) => {
+      if (isSliding || nextIndex === currentIndex) return;
+
+      const nextScene = scenes[nextIndex];
+      if (!nextScene) return;
+
+      // Movimiento reducido: cambio directo sin animación
+      if (prefersReducedMotion) {
+        currentIndex = nextIndex;
+        currentImg.src = nextScene.imageUrl;
+        currentImg.alt = `${nextScene.titleLead} ${nextScene.titleAccent}`;
+        updateSceneContent(nextScene);
+        return;
+      }
+
+      isSliding = true;
+      autoplayTween?.kill();
+
+      if (nextImg.src !== new URL(nextScene.imageUrl, window.location.origin).href) {
+        nextImg.src = nextScene.imageUrl;
+      }
+      nextImg.alt = `${nextScene.titleLead} ${nextScene.titleAccent}`;
+
+      gsap.set(currentImg, { xPercent: 0, zIndex: 1 });
+      gsap.set(nextImg, { xPercent: 100, zIndex: 2 });
+
+      const startWipe = () => {
+        const wipeTl = gsap.timeline({
+          onComplete: () => {
+            currentIndex = nextIndex;
+            currentImg.src = nextScene.imageUrl;
+            currentImg.alt = `${nextScene.titleLead} ${nextScene.titleAccent}`;
+
+            gsap.set(currentImg, { xPercent: 0, zIndex: 1 });
+            gsap.set(nextImg, { xPercent: 100, zIndex: 2 });
+
+            if (leadEl) leadEl.textContent = nextScene.titleLead;
+            if (accentEl) accentEl.textContent = nextScene.titleAccent;
+            if (subtitleEl) subtitleEl.textContent = nextScene.subtitle;
+            if (ctaLabelEl) ctaLabelEl.textContent = nextScene.ctaLabel;
+            if (ctaLinkEl) ctaLinkEl.href = nextScene.ctaHref;
+            setActiveNav(nextIndex);
+
+            revealSceneText();
+            isSliding = false;
+            queueAutoplay();
+          },
+        });
+
+        if (titleEls.length > 0) {
+          wipeTl.to(
+            titleEls,
+            { yPercent: 120, duration: 0.45, ease: "power2.in", stagger: 0.05 },
+            0
+          );
+        }
+
+        if (fadeEls.length > 0) {
+          wipeTl.to(
+            fadeEls,
+            { opacity: 0, y: -8, duration: 0.35, ease: "power2.in" },
+            0
+          );
+        }
+
+        wipeTl
+          .to(currentImg, { xPercent: -100, duration: 1.7, ease: "power3.inOut" }, 0)
+          .to(nextImg, { xPercent: 0, duration: 1.7, ease: "power3.inOut" }, 0);
+      };
+
+      if (typeof nextImg.decode === "function") {
+        nextImg.decode().catch(() => {}).finally(startWipe);
+      } else {
+        startWipe();
+      }
+    };
+
+    navButtons.forEach((button, index) => {
+      button.addEventListener("click", () => {
+        if (index === currentIndex) {
+          queueAutoplay();
+          return;
+        }
+        runWipe(index);
+      });
+    });
+
+    setActiveNav(0);
+
+    if (prefersReducedMotion) {
+      gsap.set(currentImg, { opacity: 1 });
+      gsap.set(nextImg, { autoAlpha: 0 });
+      if (copyEl) gsap.set(copyEl, { opacity: 1 });
+      return;
+    }
+
+    gsap.set(nextImg, { xPercent: 100, zIndex: 2 });
+
+    // Entrada inicial: imagen, luego texto enmascarado
+    gsap.fromTo(
+      currentImg,
+      { xPercent: 8, opacity: 0 },
+      {
+        xPercent: 0,
+        opacity: 1,
+        duration: 1.5,
+        ease: "power3.out",
+        clearProps: "transform",
+      }
+    );
+
+    if (copyEl) {
+      gsap.fromTo(copyEl, { opacity: 0 }, { opacity: 1, duration: 0.7, delay: 0.8 });
+    }
+
+    if (titleEls.length > 0) {
+      gsap.fromTo(
+        titleEls,
+        { yPercent: 120 },
+        {
+          yPercent: 0,
+          duration: 1.1,
+          ease: "power3.out",
+          stagger: 0.12,
+          delay: 0.9,
+        }
+      );
+    }
+
+    queueAutoplay();
+
+    window.addEventListener("beforeunload", () => {
+      autoplayTween?.kill();
+    });
+  });
+</script>

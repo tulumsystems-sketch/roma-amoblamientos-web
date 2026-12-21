@@ -1,0 +1,743 @@
+---
+// src/components/Trabajos.astro
+// Galería de proyectos + visor inmersivo (GSAP Flip).
+// El arte es placeholder técnico hasta contar con fotos reales.
+
+import { PROYECTOS } from "../data/proyectos";
+import { WHATSAPP_CONFIG, buildWhatsAppUrl } from "../data/landingConfig";
+import ProjectArt from "./ProjectArt.astro";
+
+const layoutClasses = {
+  wide: { col: "lg:col-span-8", aspect: "aspect-[16/11]" },
+  tall: { col: "lg:col-span-4", aspect: "aspect-[3/4]" },
+  half: { col: "lg:col-span-6", aspect: "aspect-[4/3]" },
+} as const;
+
+const offsets = ["", "lg:mt-16", "lg:mt-6", "", "", "lg:mt-16"];
+const total = String(PROYECTOS.length).padStart(2, "0");
+---
+
+<section
+  id="trabajos"
+  data-trabajos-root
+  class="relative -mt-6 scroll-mt-24 overflow-hidden rounded-t-[1.75rem] bg-ink py-20 text-white sm:-mt-9 sm:rounded-t-[2.5rem] sm:py-28"
+>
+  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    <div
+      data-trabajos-orb
+      class="absolute -left-40 top-24 h-[420px] w-[420px] rounded-full bg-brown-light/10 blur-[130px]"
+    ></div>
+    <div
+      data-trabajos-orb
+      class="absolute -right-32 bottom-10 h-[380px] w-[380px] rounded-full bg-brown/20 blur-[120px]"
+    ></div>
+    <div
+      class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"
+    ></div>
+  </div>
+
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
+    <div data-trabajos-head class="grid gap-10 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7">
+        <div data-trabajos-fade class="flex items-center gap-3">
+          <span class="h-px w-10 bg-brown-light"></span>
+          <span class="text-[11px] font-medium uppercase tracking-[0.28em] text-sand">
+            Trabajos realizados
+          </span>
+        </div>
+
+        <h2 class="mt-6 text-4xl font-medium leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+          <span class="block overflow-hidden pb-[0.08em]">
+            <span data-trabajos-line class="block will-change-transform">Espacios que ya</span>
+          </span>
+          <span class="block overflow-hidden pb-[0.08em]">
+            <span
+              data-trabajos-line
+              class="block font-serif italic text-sand will-change-transform"
+            >
+              cobraron vida.
+            </span>
+          </span>
+        </h2>
+      </div>
+
+      <div class="lg:col-span-5 lg:pb-2">
+        <p data-trabajos-fade class="max-w-md text-sm leading-relaxed text-white/60 sm:text-base">
+          Una selección de proyectos realizados en San Juan. Cocinas, placards, vestidores y
+          muebles a medida, pensados para cada ambiente y cada forma de vivir.
+        </p>
+        <div
+          data-trabajos-fade
+          class="mt-7 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.24em] text-white/35"
+        >
+          <span>{total} proyectos</span>
+          <span class="h-px w-8 bg-white/15"></span>
+          <span>2022 — 2025</span>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:mt-16 lg:grid-cols-12 lg:gap-7"
+    >
+      {
+        PROYECTOS.map((proyecto, index) => {
+          const layout = layoutClasses[proyecto.layout];
+          return (
+            <article
+              data-project-card
+              class={`group relative ${layout.col} ${offsets[index] ?? ""}`}
+            >
+              <button
+                type="button"
+                data-project-open={proyecto.id}
+                aria-label={`Ver proyecto: ${proyecto.title} ${proyecto.titleAccent}`}
+                class="block w-full cursor-pointer text-left"
+              >
+                <div
+                  data-card-media
+                  class={`relative overflow-hidden rounded-[22px] border border-white/10 ${layout.aspect}`}
+                >
+                  <div data-card-art class="absolute inset-0 will-change-transform">
+                    <div class="h-full w-full transition-transform duration-[1.4s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]">
+                      <ProjectArt
+                        id={proyecto.id}
+                        variant={proyecto.cover.kind === "art" ? proyecto.cover.variant : "cocina"}
+                        view={proyecto.cover.kind === "art" ? proyecto.cover.view : "elevacion"}
+                        tone={proyecto.cover.kind === "art" ? proyecto.cover.tone : "ink"}
+                      />
+                    </div>
+                  </div>
+
+                  <div
+                    class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-transparent opacity-95 transition-opacity duration-700 group-hover:opacity-75"
+                  ></div>
+                  <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_12%,rgba(217,195,165,0.08),transparent_60%)]"></div>
+
+                  <span class="pointer-events-none absolute left-5 top-5 text-[10px] font-medium tracking-[0.24em] text-white/45">
+                    {proyecto.index}
+                  </span>
+                  <span class="pointer-events-none absolute right-5 top-5 rounded-full border border-white/15 bg-ink/30 px-3 py-1 text-[9px] font-medium uppercase tracking-[0.2em] text-white/65 backdrop-blur transition duration-500 group-hover:border-sand/40 group-hover:text-sand">
+                    {proyecto.category}
+                  </span>
+
+                  <span class="pointer-events-none absolute bottom-5 right-5 flex h-12 w-12 items-center justify-center rounded-full border border-white/20 text-white transition duration-500 group-hover:border-sand group-hover:bg-sand group-hover:text-ink sm:bottom-7 sm:right-7">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.25"
+                      class="h-4 w-4"
+                      aria-hidden="true"
+                    >
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9" />
+                    </svg>
+                  </span>
+
+                  <div class="pointer-events-none absolute inset-x-0 bottom-0 pr-20 sm:pr-24">
+                    <div data-card-text class="p-5 sm:p-7">
+                      <p class="text-[10px] font-medium uppercase tracking-[0.24em] text-sand/75">
+                        {proyecto.year} · {proyecto.location}
+                      </p>
+                      <h3 class="mt-2 text-2xl font-medium leading-tight tracking-tight sm:text-3xl">
+                        {proyecto.title}{" "}
+                        <span class="font-serif italic text-sand">{proyecto.titleAccent}</span>
+                      </h3>
+                    </div>
+                  </div>
+                </div>
+              </button>
+            </article>
+          );
+        })
+      }
+    </div>
+
+    <div
+      class="mt-16 flex flex-col gap-4 border-t border-white/10 pt-6 text-[10px] font-medium uppercase tracking-[0.24em] text-white/30 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <span>Selección de proyectos · San Juan, Argentina</span>
+      <span class="hidden sm:inline">Diseño · Fabricación · Instalación</span>
+    </div>
+  </div>
+</section>
+
+<div
+  data-project-modal
+  class="fixed inset-0 z-[100] hidden text-white"
+  role="dialog"
+  aria-modal="true"
+  aria-hidden="true"
+  aria-label="Visor de proyectos"
+>
+  <div data-modal-backdrop class="absolute inset-0 bg-ink/92 backdrop-blur-md"></div>
+
+  <div data-modal-shell class="relative flex h-full w-full flex-col">
+    <div
+      class="flex items-center justify-between border-b border-white/10 px-5 py-4 sm:px-8 sm:py-5"
+    >
+      <div
+        class="flex items-center gap-4 text-[10px] font-medium uppercase tracking-[0.24em] text-white/45"
+      >
+        <span data-modal-counter>{PROYECTOS[0].index} / {total}</span>
+        <span class="h-px w-8 bg-white/15"></span>
+        <span data-modal-category>{PROYECTOS[0].category}</span>
+      </div>
+
+      <button
+        type="button"
+        data-modal-close
+        aria-label="Cerrar visor de proyectos"
+        class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 text-white/80 transition duration-300 hover:border-sand hover:bg-sand hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand/60"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.4"
+          class="h-4 w-4"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" d="m6 6 12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <div data-modal-scroll class="relative flex-1 overflow-y-auto overscroll-contain">
+      <div
+        class="mx-auto grid w-full max-w-[1280px] gap-10 px-5 py-8 sm:px-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14 lg:py-12"
+      >
+        <div class="space-y-5">
+          {
+            PROYECTOS.map((proyecto) => (
+              <div
+                data-modal-view={proyecto.id}
+                data-view-index={proyecto.index}
+                data-view-category={proyecto.category}
+                data-view-label={`${proyecto.title} ${proyecto.titleAccent}`}
+                class="hidden space-y-5"
+              >
+                <div
+                  data-modal-media
+                  class="relative aspect-[4/3] overflow-hidden rounded-[18px] border border-white/10"
+                ></div>
+
+                {proyecto.images.map((media, imageIndex) =>
+                  media.kind === "art" ? (
+                    <div class="relative aspect-[4/3] overflow-hidden rounded-[18px] border border-white/10">
+                      <ProjectArt
+                        id={`${proyecto.id}-modal-${imageIndex}`}
+                        variant={media.variant}
+                        view={media.view}
+                        tone={media.tone}
+                      />
+                    </div>
+                  ) : (
+                    <div class="relative aspect-[4/3] overflow-hidden rounded-[18px] border border-white/10">
+                      <img
+                        src={media.src}
+                        alt={media.alt}
+                        loading="lazy"
+                        class="h-full w-full object-cover"
+                      />
+                    </div>
+                  )
+                )}
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="relative lg:sticky lg:top-8 lg:self-start">
+          {
+            PROYECTOS.map((proyecto) => (
+              <div data-modal-info={proyecto.id} class="hidden">
+                <p class="text-[10px] font-medium uppercase tracking-[0.26em] text-sand/80">
+                  {proyecto.index} · {proyecto.year} · {proyecto.location}
+                </p>
+
+                <h2 class="mt-4 text-3xl font-medium leading-[1.08] tracking-tight sm:text-4xl lg:text-[2.6rem]">
+                  {proyecto.title}{" "}
+                  <span class="font-serif italic text-sand">{proyecto.titleAccent}</span>
+                </h2>
+
+                <p class="mt-5 text-sm leading-relaxed text-white/70 sm:text-base">
+                  {proyecto.summary}
+                </p>
+
+                <div class="mt-5 space-y-3 text-sm leading-relaxed text-white/50">
+                  {proyecto.description.map((paragraph) => (
+                    <p>{paragraph}</p>
+                  ))}
+                </div>
+
+                <dl class="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/10 pt-7">
+                  {proyecto.specs.map((spec) => (
+                    <div>
+                      <dt class="text-[9px] font-medium uppercase tracking-[0.22em] text-white/35">
+                        {spec.label}
+                      </dt>
+                      <dd class="mt-1.5 text-sm text-white/80">{spec.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+
+                <a
+                  href={buildWhatsAppUrl(
+                    WHATSAPP_CONFIG.phone,
+                    `Hola, vengo de la web y me interesa el proyecto "${proyecto.title} ${proyecto.titleAccent}" de la galería. ¿Me pasan más información?`
+                  )}
+                  target="_blank"
+                  rel="noopener"
+                  class="mt-8 inline-flex items-center gap-3 rounded-full border border-sand/40 bg-sand/10 px-6 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-sand transition duration-300 hover:border-sand hover:bg-sand hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand/60"
+                >
+                  Consultar por este proyecto
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    class="h-3.5 w-3.5"
+                    aria-hidden="true"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9" />
+                  </svg>
+                </a>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="flex items-center justify-between border-t border-white/10 px-5 py-4 sm:px-8"
+    >
+      <button
+        type="button"
+        data-modal-prev
+        class="group flex cursor-pointer items-center gap-3 text-[10px] font-medium uppercase tracking-[0.22em] text-white/50 transition duration-300 hover:text-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand/60"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.4"
+          class="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6" />
+        </svg>
+        Anterior
+      </button>
+
+      <span class="hidden text-[10px] uppercase tracking-[0.22em] text-white/25 sm:inline">
+        San Juan · Argentina
+      </span>
+
+      <button
+        type="button"
+        data-modal-next
+        class="group flex cursor-pointer items-center gap-3 text-[10px] font-medium uppercase tracking-[0.22em] text-white/50 transition duration-300 hover:text-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand/60"
+      >
+        Siguiente
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.4"
+          class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import gsap from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  import { Flip } from "gsap/Flip";
+
+  gsap.registerPlugin(ScrollTrigger, Flip);
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const root = document.querySelector<HTMLElement>("[data-trabajos-root]");
+
+  if (root) {
+    if (!prefersReducedMotion) {
+      const head = root.querySelector<HTMLElement>("[data-trabajos-head]");
+      const lines = root.querySelectorAll<HTMLElement>("[data-trabajos-line]");
+      const fades = root.querySelectorAll<HTMLElement>("[data-trabajos-fade]");
+      const cards = root.querySelectorAll<HTMLElement>("[data-project-card]");
+
+      if (head) {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: head,
+            start: "top 80%",
+            once: true,
+          },
+        });
+
+        if (lines.length > 0) {
+          tl.from(
+            lines,
+            {
+              yPercent: 120,
+              duration: 1.1,
+              ease: "power3.out",
+              stagger: 0.12,
+            },
+            0
+          );
+        }
+
+        if (fades.length > 0) {
+          tl.from(
+            fades,
+            {
+              y: 22,
+              opacity: 0,
+              duration: 0.9,
+              ease: "power2.out",
+              stagger: 0.1,
+              clearProps: "all",
+            },
+            0.2
+          );
+        }
+      }
+
+      cards.forEach((card) => {
+        const media = card.querySelector<HTMLElement>("[data-card-media]");
+        const art = card.querySelector<HTMLElement>("[data-card-art]");
+        const texts = card.querySelectorAll<HTMLElement>("[data-card-text]");
+
+        if (!media) return;
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: card,
+            start: "top 88%",
+            once: true,
+          },
+        });
+
+        tl.fromTo(
+          media,
+          { clipPath: "inset(0 0 100% 0)" },
+          { clipPath: "inset(0 0 0% 0)", duration: 1.15, ease: "power3.inOut" },
+          0
+        );
+
+        if (art) {
+          tl.fromTo(art, { scale: 1.12 }, { scale: 1, duration: 1.5, ease: "power3.out" }, 0);
+        }
+
+        if (texts.length > 0) {
+          tl.fromTo(
+            texts,
+            { y: 26, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.8,
+              ease: "power2.out",
+              stagger: 0.08,
+              clearProps: "all",
+            },
+            0.35
+          );
+        }
+      });
+
+      const orbs = root.querySelectorAll<HTMLElement>("[data-trabajos-orb]");
+      orbs.forEach((orb, index) => {
+        gsap.to(orb, {
+          y: index % 2 === 0 ? 40 : -30,
+          x: index % 2 === 0 ? 22 : -18,
+          duration: 9 + index * 2,
+          ease: "sine.inOut",
+          yoyo: true,
+          repeat: -1,
+        });
+      });
+
+      window.addEventListener("load", () => ScrollTrigger.refresh());
+    }
+  }
+
+  // ---------------------------------------------------------------- Visor
+
+  const modal = document.querySelector<HTMLElement>("[data-project-modal]");
+
+  if (root && modal) {
+    const scrollArea = modal.querySelector<HTMLElement>("[data-modal-scroll]");
+    const backdrop = modal.querySelector<HTMLElement>("[data-modal-backdrop]");
+    const shell = modal.querySelector<HTMLElement>("[data-modal-shell]");
+    const closeButton = modal.querySelector<HTMLButtonElement>("[data-modal-close]");
+    const prevButton = modal.querySelector<HTMLButtonElement>("[data-modal-prev]");
+    const nextButton = modal.querySelector<HTMLButtonElement>("[data-modal-next]");
+    const counter = modal.querySelector<HTMLElement>("[data-modal-counter]");
+    const categoryLabel = modal.querySelector<HTMLElement>("[data-modal-category]");
+    const views = Array.from(modal.querySelectorAll<HTMLElement>("[data-modal-view]"));
+    const infos = Array.from(modal.querySelectorAll<HTMLElement>("[data-modal-info]"));
+    const ids = views.map((view) => view.dataset.modalView ?? "").filter(Boolean);
+    const lenis = (
+      window as Window & {
+        lenisInstance?: { stop: () => void; start: () => void };
+      }
+    ).lenisInstance;
+
+    let activeId: string | null = null;
+    let lastFocused: HTMLElement | null = null;
+    let isOpen = false;
+    let isSwitching = false;
+
+    const cardFor = (id: string) =>
+      root.querySelector<HTMLElement>(`[data-project-open="${id}"]`)?.closest<HTMLElement>(
+        "[data-project-card]"
+      ) ?? null;
+    const mediaIn = (card: HTMLElement) =>
+      card.querySelector<HTMLElement>("[data-card-media]");
+    const artIn = (card: HTMLElement) => card.querySelector<HTMLElement>("[data-card-art]");
+    const viewFor = (id: string) =>
+      views.find((view) => view.dataset.modalView === id) ?? null;
+    const infoFor = (id: string) =>
+      infos.find((info) => info.dataset.modalInfo === id) ?? null;
+    const mountFor = (id: string) =>
+      viewFor(id)?.querySelector<HTMLElement>("[data-modal-media]") ?? null;
+
+    const updateMeta = (id: string) => {
+      const view = viewFor(id);
+      if (!view) return;
+      const label = view.dataset.viewLabel ?? "Proyecto";
+      if (counter) {
+        counter.textContent = `${view.dataset.viewIndex ?? ""} / ${String(ids.length).padStart(2, "0")}`;
+      }
+      if (categoryLabel) {
+        categoryLabel.textContent = view.dataset.viewCategory ?? "";
+      }
+      modal.setAttribute("aria-label", `Proyecto: ${label}`);
+    };
+
+    const setView = (id: string) => {
+      gsap.set([...views, ...infos], {
+        clearProps: "opacity,visibility,transform",
+      });
+      views.forEach((view) => view.classList.toggle("hidden", view.dataset.modalView !== id));
+      infos.forEach((info) => info.classList.toggle("hidden", info.dataset.modalInfo !== id));
+      updateMeta(id);
+    };
+
+    const lockScroll = () => {
+      lenis?.stop();
+      document.body.style.overflow = "hidden";
+    };
+
+    const unlockScroll = () => {
+      document.body.style.overflow = "";
+      lenis?.start();
+    };
+
+    const openModal = (id: string) => {
+      if (isOpen) return;
+      const card = cardFor(id);
+      const art = card ? artIn(card) : null;
+      const mount = mountFor(id);
+      if (!card || !art || !mount) return;
+
+      lastFocused = document.activeElement as HTMLElement | null;
+      isOpen = true;
+      activeId = id;
+
+      modal.classList.remove("hidden");
+      modal.setAttribute("aria-hidden", "false");
+      lockScroll();
+
+      setView(id);
+      scrollArea?.scrollTo({ top: 0 });
+
+      const state = prefersReducedMotion ? null : Flip.getState(art);
+      mount.appendChild(art);
+      art.classList.add("will-change-transform");
+
+      if (prefersReducedMotion) {
+        gsap.set([backdrop, shell], { autoAlpha: 1 });
+        closeButton?.focus();
+        return;
+      }
+
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      tl.fromTo(backdrop, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 0);
+      tl.fromTo(shell, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35 }, 0.05);
+
+      if (state) {
+        tl.add(
+          Flip.from(state, {
+            targets: art,
+            duration: 0.85,
+            ease: "power3.inOut",
+            absolute: true,
+            scale: true,
+            clearProps: "transform",
+          }),
+          0.1
+        );
+      }
+
+      tl.call(() => closeButton?.focus());
+    };
+
+    const finishClose = () => {
+      modal.classList.add("hidden");
+      modal.setAttribute("aria-hidden", "true");
+      gsap.set([...views, ...infos, backdrop, shell], {
+        clearProps: "opacity,visibility,transform",
+      });
+      isOpen = false;
+      activeId = null;
+      unlockScroll();
+      lastFocused?.focus();
+      lastFocused = null;
+      ScrollTrigger.refresh();
+    };
+
+    const closeModal = () => {
+      if (!isOpen || isSwitching || !activeId) return;
+
+      const id = activeId;
+      const card = cardFor(id);
+      const media = card ? mediaIn(card) : null;
+      const art = mountFor(id)?.querySelector<HTMLElement>("[data-card-art]") ?? null;
+
+      if (!prefersReducedMotion && art && media) {
+        const state = Flip.getState(art);
+        media.prepend(art);
+
+        gsap.to([backdrop, shell], {
+          autoAlpha: 0,
+          duration: 0.35,
+          ease: "power2.in",
+        });
+
+        Flip.from(state, {
+          targets: art,
+          duration: 0.75,
+          ease: "power3.inOut",
+          absolute: true,
+          scale: true,
+          clearProps: "transform",
+          onComplete: finishClose,
+        });
+      } else {
+        if (art && media) media.prepend(art);
+        finishClose();
+      }
+
+      isOpen = false;
+      activeId = null;
+    };
+
+    const goTo = (id: string) => {
+      if (!isOpen || isSwitching || !activeId || id === activeId) return;
+
+      const fromId = activeId;
+      const fromArt = mountFor(fromId)?.querySelector<HTMLElement>("[data-card-art]") ?? null;
+      const fromCard = cardFor(fromId);
+      const fromMedia = fromCard ? mediaIn(fromCard) : null;
+      const nextView = viewFor(id);
+      const nextInfo = infoFor(id);
+      const nextMount = mountFor(id);
+      const nextCard = cardFor(id);
+      const nextArt = nextCard ? artIn(nextCard) : null;
+
+      if (!nextView || !nextInfo || !nextMount || !nextArt) return;
+
+      const apply = () => {
+        if (fromArt && fromMedia) fromMedia.prepend(fromArt);
+        setView(id);
+        nextMount.appendChild(nextArt);
+        activeId = id;
+        scrollArea?.scrollTo({ top: 0 });
+      };
+
+      if (prefersReducedMotion) {
+        apply();
+        return;
+      }
+
+      isSwitching = true;
+      const oldView = viewFor(fromId);
+      const oldInfo = infoFor(fromId);
+
+      const tl = gsap.timeline({
+        defaults: { duration: 0.3, ease: "power2.inOut" },
+        onComplete: () => {
+          isSwitching = false;
+        },
+      });
+
+      if (oldView && oldInfo) {
+        tl.to([oldView, oldInfo], { autoAlpha: 0, y: 14 }, 0);
+      }
+      tl.call(apply);
+      tl.fromTo(
+        [nextView, nextInfo],
+        { autoAlpha: 0, y: 14 },
+        { autoAlpha: 1, y: 0, duration: 0.5, ease: "power2.out" }
+      );
+    };
+
+    const step = (direction: number) => {
+      if (!activeId) return;
+      const index = ids.indexOf(activeId);
+      const nextIndex = (index + direction + ids.length) % ids.length;
+      goTo(ids[nextIndex]);
+    };
+
+    root.addEventListener("click", (event) => {
+      const trigger = (event.target as HTMLElement).closest<HTMLElement>("[data-project-open]");
+      const id = trigger?.dataset.projectOpen;
+      if (id) openModal(id);
+    });
+
+    closeButton?.addEventListener("click", closeModal);
+    backdrop?.addEventListener("click", closeModal);
+    prevButton?.addEventListener("click", () => step(-1));
+    nextButton?.addEventListener("click", () => step(1));
+
+    document.addEventListener("keydown", (event) => {
+      if (!isOpen) return;
+
+      if (event.key === "Escape") {
+        closeModal();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const focusables = Array.from(
+        modal.querySelectorAll<HTMLElement>(
+          'button, a[href], [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((element) => element.offsetParent !== null);
+
+      if (focusables.length === 0) return;
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+  }
+</script>
