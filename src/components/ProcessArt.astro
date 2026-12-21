@@ -1,0 +1,228 @@
+---
+// src/components/ProcessArt.astro
+// Ilustraciones técnicas con trazo progresivo para la sección "Cómo trabajamos".
+// La técnica (data-draw / data-layer) es la misma de Servicios.
+
+interface Props {
+  step: number;
+}
+
+const { step } = Astro.props;
+const gridId = `proceso-grid-${step}`;
+---
+
+<svg
+  viewBox="0 0 440 340"
+  fill="none"
+  class="h-full w-full"
+  preserveAspectRatio="xMidYMid meet"
+  aria-hidden="true"
+>
+  <defs>
+    <pattern id={gridId} width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" stroke="currentColor" stroke-width="0.5" stroke-opacity="0.1" />
+    </pattern>
+  </defs>
+  <rect width="440" height="340" fill={`url(#${gridId})`} />
+
+  <g fill="currentColor" fill-opacity="0.5" font-size="6.5" font-weight="500" letter-spacing="2">
+    <text x="24" y="30">
+      {step === 1 && "RELEVAMIENTO"}
+      {step === 2 && "DISEÑO"}
+      {step === 3 && "PLANIFICACIÓN"}
+      {step === 4 && "FABRICACIÓN"}
+    </text>
+    <text x="416" y="30" text-anchor="end" fill-opacity="0.35" letter-spacing="1.4">
+      {step === 1 && "PLANTA · ESC. 1:50"}
+      {step === 2 && "ALZADO · ESC. 1:20"}
+      {step === 3 && "DESPIECE · ESC. 1:20"}
+      {step === 4 && "MONTAJE · ESC. 1:20"}
+    </text>
+  </g>
+  <path d="M24 42h392" stroke="currentColor" stroke-opacity="0.2" stroke-width="1" />
+
+  {
+    step === 1 && (
+      <g>
+        {/* Planta del espacio */}
+        <g
+          stroke="currentColor"
+          stroke-width="1.3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-opacity="0.7"
+        >
+          <rect data-draw x="100" y="96" width="240" height="160" rx="2" />
+          <rect data-draw x="126" y="96" width="150" height="52" />
+          <path data-draw d="M126 148h150" />
+          <path data-draw d="M201 96v52" stroke-opacity="0.5" />
+        </g>
+
+        {/* Cotas */}
+        <g stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-opacity="0.4">
+          <path data-draw d="M100 74h240M100 68v12M340 68v12" />
+          <path data-draw d="M78 96v160M72 96h12M72 256h12" />
+          <path data-draw d="M126 78v10M276 78v10" />
+        </g>
+
+        {/* Apertura de puerta */}
+        <g stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-opacity="0.5">
+          <path data-draw d="M340 256v-46" />
+          <path d="M340 210a46 46 0 0 0-46 46" stroke-dasharray="2 5" />
+        </g>
+
+        {/* Detalle */}
+        <g stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-opacity="0.5">
+          <circle data-draw cx="360" cy="286" r="18" />
+          <path data-draw d="M346 286h28M360 272v28" stroke-opacity="0.25" />
+        </g>
+      </g>
+    )
+  }
+
+  {
+    step === 2 && (
+      <g>
+        {/* Alzado del mueble */}
+        <g
+          stroke="currentColor"
+          stroke-width="1.3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-opacity="0.7"
+        >
+          <rect data-draw x="150" y="96" width="150" height="176" />
+          <path data-draw d="M225 96v176" />
+          <path data-draw d="M150 148h150" stroke-opacity="0.55" />
+          <path data-draw d="M150 210h150" stroke-opacity="0.55" />
+          <path data-draw d="M172 120h14M172 168h14M240 168h14M172 230h14" />
+        </g>
+
+        {/* Cotas */}
+        <g stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-opacity="0.4">
+          <path data-draw d="M150 78h150M150 72v12M300 72v12" />
+          <path data-draw d="M128 96v176M122 96h12M122 272h12" />
+        </g>
+
+        {/* Detalle */}
+        <g stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-opacity="0.5">
+          <circle data-draw cx="330" cy="286" r="16" />
+          <path data-draw d="M317 286h26M330 273v26" stroke-opacity="0.25" />
+        </g>
+      </g>
+    )
+  }
+
+  {
+    step === 3 && (
+      <g>
+        {/* Lámina de despiece */}
+        <g stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect data-draw x="110" y="80" width="220" height="190" rx="3" stroke-opacity="0.45" />
+
+          <g stroke-opacity="0.65">
+            <rect data-draw x="128" y="98" width="84" height="44" />
+            <rect data-draw x="226" y="98" width="86" height="44" />
+            <rect data-draw x="128" y="152" width="184" height="30" />
+            <rect data-draw x="128" y="192" width="86" height="62" />
+            <rect data-draw x="226" y="192" width="86" height="62" />
+          </g>
+        </g>
+
+        {/* Cotas */}
+        <g stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-opacity="0.4">
+          <path data-draw d="M128 90h184M128 86v8M312 86v8" />
+          <path data-draw d="M120 152v72M116 152h8M116 224h8" />
+        </g>
+
+        {/* Líneas de armado */}
+        <g stroke="currentColor" stroke-width="1" stroke-opacity="0.4">
+          <path d="M170 142v10M269 142v10M171 182v10M269 182v10" stroke-dasharray="2 4" />
+        </g>
+
+        {/* Detalle */}
+        <g stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-opacity="0.5">
+          <circle data-draw cx="360" cy="286" r="16" />
+          <path data-draw d="M347 286h26M360 273v26" stroke-opacity="0.25" />
+        </g>
+      </g>
+    )
+  }
+
+  {
+    step === 4 && (
+      <g>
+        {/* Eje de ensamble */}
+        <path
+          d="M228 52v250"
+          stroke="currentColor"
+          stroke-opacity="0.18"
+          stroke-width="1"
+          stroke-dasharray="3 8"
+        />
+
+        {/* Cota vertical */}
+        <g stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-opacity="0.45">
+          <path data-draw d="M96 72v226M90 72h12M90 298h12" />
+          <path data-draw d="M128 62h202M128 56v12M330 56v12" />
+        </g>
+
+        {/* Tapa superior */}
+        <g
+          data-layer
+          stroke="currentColor"
+          stroke-width="1.3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-opacity="0.7"
+        >
+          <path data-draw d="M128 118 198 74h132l-70 44Z" />
+          <path data-draw d="M128 118v10h132v-10" stroke-opacity="0.75" />
+          <path data-draw d="M260 118l70-44v10l-70 44" stroke-opacity="0.75" />
+        </g>
+
+        {/* Cuerpo principal */}
+        <g
+          data-layer
+          stroke="currentColor"
+          stroke-width="1.3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-opacity="0.7"
+        >
+          <rect data-draw x="136" y="176" width="124" height="112" rx="1" />
+          <path data-draw d="M136 176 204 136h124l-68 40" stroke-opacity="0.8" />
+          <path data-draw d="M260 176l68-40v112l-68 40" stroke-opacity="0.8" />
+          <path data-draw d="M136 218h124M136 254h124M198 254v34" stroke-opacity="0.55" />
+        </g>
+
+        {/* Zócalo inferior */}
+        <g
+          data-layer
+          stroke="currentColor"
+          stroke-width="1.3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-opacity="0.7"
+        >
+          <path data-draw d="M144 320 212 280h114l-68 40Z" />
+          <path data-draw d="M144 320v10h114v-10" stroke-opacity="0.75" />
+          <path data-draw d="M258 320l68-40v10l-68 40" stroke-opacity="0.75" />
+        </g>
+
+        {/* Puntos de unión */}
+        <g fill="currentColor" fill-opacity="0.55">
+          <circle cx="136" cy="176" r="1.8" />
+          <circle cx="260" cy="176" r="1.8" />
+          <circle cx="260" cy="288" r="1.8" />
+        </g>
+
+        {/* Detalle */}
+        <g stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-opacity="0.5">
+          <circle data-draw cx="330" cy="74" r="17" />
+          <path data-draw d="M317 74h26M330 61v26" stroke-opacity="0.25" />
+        </g>
+      </g>
+    )
+  }
+</svg>

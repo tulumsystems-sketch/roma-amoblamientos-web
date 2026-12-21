@@ -46,8 +46,8 @@ export const LANDING_BLUEPRINT: SectionBlueprint[] = [
     id: "contacto",
     anchor: "#contacto",
     label: "Contacto",
-    goal: "Facilitar ubicación en San Juan, horarios, mapa y formulario/WhatsApp directo.",
-    mediaBrief: "Foto del local/taller o referencia de ubicación en San Juan.",
+    goal: "Facilitar el contacto directo por correo, Instagram y WhatsApp, con reuniones privadas con cita previa (sin exponer el lugar físico).",
+    mediaBrief: "Sin foto de ubicación: el espacio no está abierto al público.",
   },
 ];
 
@@ -70,3 +70,12 @@ export function buildWhatsAppMessage(clientName: string, consultation: string): 
 export function buildWhatsAppUrl(phone: string, message: string): string {
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }
+
+// Datos de contacto de la sección "Contacto".
+// TODO: confirmar el correo y el WhatsApp definitivos.
+export const CONTACT_CONFIG = {
+  email: "",
+  instagram: "roma.amoblamiento",
+  instagramUrl: "https://instagram.com/roma.amoblamiento",
+  whatsapp: WHATSAPP_CONFIG.phone,
+};

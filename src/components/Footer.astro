@@ -1,10 +1,149 @@
 ---
+// src/components/Footer.astro
+// Footer legal con navegación, contacto y crédito de desarrollo.
+
+import { CONTACT_CONFIG, buildWhatsAppUrl } from "../data/landingConfig";
+
 const currentYear = new Date().getFullYear();
+
+const navItems = [
+  { href: "#inicio", label: "Inicio" },
+  { href: "#servicios", label: "Servicios" },
+  { href: "#trabajos", label: "Trabajos" },
+  { href: "#proceso", label: "Proceso" },
+  { href: "#contacto", label: "Contacto" },
+];
+
+const whatsappUrl = buildWhatsAppUrl(
+  CONTACT_CONFIG.whatsapp,
+  "Hola, vengo de la web y quiero hacer una consulta."
+);
 ---
 
-<footer class="border-t border-neutral-200 bg-neutral-900 py-10 text-neutral-400">
-  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-sm sm:flex-row sm:px-6">
-    <p>© {currentYear} Roma Amoblamiento — San Juan. Todos los derechos reservados.</p>
-    <p class="text-xs text-neutral-500">Desarrollo web por Tulum Core</p>
+<footer
+  class="relative -mt-6 overflow-hidden rounded-t-[1.75rem] bg-ink text-white/60 sm:-mt-9 sm:rounded-t-[2.5rem]"
+>
+  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    <div
+      class="absolute -left-32 top-0 h-80 w-80 rounded-full bg-brown-light/10 blur-[120px]"
+    ></div>
+    <div
+      class="absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-brown/20 blur-[130px]"
+    ></div>
+    <div
+      class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"
+    ></div>
+  </div>
+
+  <div class="relative mx-auto max-w-7xl px-4 pt-16 sm:px-6 sm:pt-20">
+    <div class="grid gap-12 border-b border-white/10 pb-14 lg:grid-cols-12 lg:gap-8">
+      <!-- Marca -->
+      <div class="lg:col-span-6">
+        <a href="#inicio" class="inline-block" aria-label="Roma Amoblamiento — Inicio">
+          <img
+            src="/images/Roma_Amoblamiento_logo-horizontal_negativo.svg"
+            alt="Roma Amoblamiento"
+            width="388.8"
+            height="112"
+            class="h-10 w-auto opacity-95 transition-opacity duration-500 hover:opacity-100 sm:h-12"
+          />
+        </a>
+        <p class="mt-6 max-w-xs text-sm leading-relaxed text-white/45">
+          Diseño y fabricación de muebles a medida. Pensados para cada espacio, hechos para durar.
+        </p>
+      </div>
+
+      <!-- Navegación -->
+      <div class="lg:col-span-3 lg:col-start-7">
+        <p class="text-[10px] font-medium uppercase tracking-[0.26em] text-white/30">
+          Navegación
+        </p>
+        <ul class="mt-5 space-y-3 text-sm">
+          {
+            navItems.map((item) => (
+              <li>
+                <a href={item.href} class="text-white/55 transition-colors duration-300 hover:text-sand">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Contacto -->
+      <div class="lg:col-span-3">
+        <p class="text-[10px] font-medium uppercase tracking-[0.26em] text-white/30">
+          Contacto
+        </p>
+        <ul class="mt-5 space-y-3 text-sm">
+          <li>
+            <a
+              href={CONTACT_CONFIG.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-white/55 transition-colors duration-300 hover:text-sand"
+            >
+              Instagram · @{CONTACT_CONFIG.instagram}
+            </a>
+          </li>
+          <li>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-white/55 transition-colors duration-300 hover:text-sand"
+            >
+              WhatsApp
+            </a>
+          </li>
+          {
+            CONTACT_CONFIG.email && (
+              <li>
+                <a
+                  href={`mailto:${CONTACT_CONFIG.email}`}
+                  class="text-white/55 transition-colors duration-300 hover:text-sand"
+                >
+                  {CONTACT_CONFIG.email}
+                </a>
+              </li>
+            )
+          }
+        </ul>
+      </div>
+    </div>
+
+    <!-- Legal + desarrollo -->
+    <div
+      class="flex flex-col gap-6 py-8 lg:flex-row lg:items-center lg:justify-between lg:gap-8"
+    >
+      <div class="flex flex-col gap-2 text-xs text-white/35 sm:flex-row sm:items-center sm:gap-4">
+        <p>© {currentYear} Roma Amoblamiento. Todos los derechos reservados.</p>
+        <span class="hidden h-3 w-px bg-white/10 sm:inline" aria-hidden="true"></span>
+        <p class="text-white/30">San Juan · Argentina</p>
+      </div>
+
+      <div
+        class="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-full border border-white/10 bg-white/[0.02] px-4 py-2.5"
+      >
+        <span class="text-[9px] font-medium uppercase tracking-[0.24em] text-white/30">
+          Desarrollado por
+        </span>
+        <img
+          src="/images/tulumcore-horizontal-negativo.svg"
+          alt="Tulum Core"
+          width="825.52"
+          height="118.19"
+          class="h-4 w-auto opacity-90 sm:h-[1.125rem]"
+        />
+        <span class="hidden h-3.5 w-px bg-white/10 sm:inline" aria-hidden="true"></span>
+        <a
+          href="mailto:tulumsystems@gmail.com"
+          class="text-[11px] text-white/45 transition-colors duration-300 hover:text-sand"
+        >
+          tulumsystems@gmail.com
+        </a>
+      </div>
+    </div>
   </div>
 </footer>

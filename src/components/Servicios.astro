@@ -1,30 +1,1029 @@
 ---
-// Sección Servicios - Sprint 0 (Estructura vacía)
+// src/components/Servicios.astro
+// Servicios con tarjetas apiladas al scroll + tipos de cliente
+
+type Theme = "dark" | "light" | "brown";
+
+interface Servicio {
+  index: string;
+  titleLead: string;
+  titleAccent: string;
+  tag: string;
+  description: string;
+  tags: string[];
+  theme: Theme;
+}
+
+const servicios: Servicio[] = [
+  {
+    index: "01",
+    titleLead: "Diseño",
+    titleAccent: "a medida",
+    tag: "Concepto y funcionalidad",
+    description:
+      "Desarrollamos cada mueble según las necesidades, medidas y características de tu espacio o proyecto. Creamos propuestas personalizadas para lograr soluciones funcionales y estéticas.",
+    tags: ["Funcionalidad", "Estética", "A medida"],
+    theme: "dark",
+  },
+  {
+    index: "02",
+    titleLead: "Desarrollo de",
+    titleAccent: "propuestas",
+    tag: "Revisión y ajustes",
+    description:
+      "Presentamos una propuesta del mueble para que puedas evaluar el resultado antes de comenzar la fabricación, revisar detalles y definir cada aspecto del proyecto.",
+    tags: ["Propuesta", "Detalles", "Ajustes"],
+    theme: "light",
+  },
+  {
+    index: "03",
+    titleLead: "Fabricación",
+    titleAccent: "propia",
+    tag: "Taller y terminaciones",
+    description:
+      "Fabricamos cada pieza en nuestra propia fábrica, con personal especializado y atención en cada etapa del proceso, cuidando los materiales, terminaciones y calidad del producto final.",
+    tags: ["Taller propio", "Terminaciones", "Calidad"],
+    theme: "brown",
+  },
+];
+
+const cardTheme: Record<
+  Theme,
+  {
+    inner: string;
+    line: string;
+    kicker: string;
+    accent: string;
+    description: string;
+    pill: string;
+    watermark: string;
+    cta: string;
+    glow: string;
+  }
+> = {
+  dark: {
+    inner: "border-white/10 bg-[#17110c] text-white",
+    line: "bg-sand/60",
+    kicker: "text-sand/80",
+    accent: "text-sand",
+    description: "text-white/60",
+    pill: "border-white/15 text-white/60",
+    watermark: "text-white/5",
+    cta: "border-white/15 text-sand hover:border-sand/50 hover:bg-sand/10 hover:text-white",
+    glow: "bg-brown-light/10",
+  },
+  light: {
+    inner: "border-ink/10 bg-cream text-ink",
+    line: "bg-brown/60",
+    kicker: "text-brown",
+    accent: "text-brown",
+    description: "text-ink/60",
+    pill: "border-ink/15 text-ink/60",
+    watermark: "text-ink/5",
+    cta: "border-ink/15 text-brown hover:border-brown/40 hover:bg-brown/5 hover:text-ink",
+    glow: "bg-brown/10",
+  },
+  brown: {
+    inner: "border-white/10 bg-brown text-white",
+    line: "bg-sand/60",
+    kicker: "text-sand",
+    accent: "text-sand",
+    description: "text-white/70",
+    pill: "border-white/20 text-white/70",
+    watermark: "text-white/10",
+    cta: "border-white/20 text-sand hover:border-sand/60 hover:bg-white/10 hover:text-white",
+    glow: "bg-sand/10",
+  },
+};
+
+const clientes = [
+  {
+    index: "01",
+    icon: "building",
+    title: "Empresas constructoras",
+    description:
+      "Fabricación de mobiliario para obras, desarrollos y proyectos inmobiliarios.",
+  },
+  {
+    index: "02",
+    icon: "compass",
+    title: "Arquitectos y diseñadores",
+    description:
+      "Desarrollo y fabricación de mobiliario según especificaciones y diseños profesionales.",
+  },
+  {
+    index: "03",
+    icon: "home",
+    title: "Particulares",
+    description:
+      "Muebles personalizados para hogares, adaptados a cada espacio y necesidad.",
+  },
+];
 ---
 
-<section id="servicios" class="border-b border-neutral-200 py-16 sm:py-24">
-  <div class="mx-auto max-w-6xl px-4 sm:px-6">
-    <div class="rounded-xl border border-dashed border-neutral-300 bg-white p-8">
-      <span class="inline-block rounded bg-neutral-200 px-2.5 py-1 text-xs font-medium text-neutral-700">
-        [SECCIÓN: SERVICIOS]
-      </span>
-      <h2 class="mt-3 text-2xl font-bold text-neutral-900 sm:text-3xl">
-        Nuestros servicios
-      </h2>
-      <p class="mt-2 text-sm text-neutral-600">
-        [A CONFIRMAR: Cocinas, placares, vestidores, vanitorys, muebles a medida]
-      </p>
-      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <div class="rounded-lg border border-neutral-200 bg-neutral-50 p-6 text-sm text-neutral-500">
-          Servicio 1 [A CONFIRMAR]
+<section id="servicios" data-services-root class="scroll-mt-24">
+  <!-- Bloque oscuro: servicios -->
+  <div data-services-dark class="relative bg-ink text-white">
+    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div
+        data-orb
+        class="absolute -left-48 top-0 h-[440px] w-[440px] rounded-full bg-brown-light/10 blur-[130px]"
+      ></div>
+      <div
+        data-orb
+        class="absolute -right-40 bottom-24 h-[380px] w-[380px] rounded-full bg-brown-light/10 blur-[120px]"
+      ></div>
+      <div
+        class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"
+      ></div>
+    </div>
+
+    <div class="relative mx-auto max-w-7xl px-4 pt-20 sm:px-6 sm:pt-28">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-7">
+          <div data-fade-up class="flex items-center gap-3">
+            <span class="h-px w-10 bg-brown-light"></span>
+            <span class="text-[11px] font-medium uppercase tracking-[0.28em] text-sand">
+              Nuestros servicios
+            </span>
+          </div>
+
+          <h2 class="mt-6 text-4xl font-medium leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+            <span class="block overflow-hidden pb-[0.08em]">
+              <span data-reveal-line class="block will-change-transform">Diseñamos y fabricamos</span>
+            </span>
+            <span class="block overflow-hidden pb-[0.08em]">
+              <span data-reveal-line class="block font-serif italic text-sand will-change-transform">
+                a medida.
+              </span>
+            </span>
+          </h2>
         </div>
-        <div class="rounded-lg border border-neutral-200 bg-neutral-50 p-6 text-sm text-neutral-500">
-          Servicio 2 [A CONFIRMAR]
+
+        <div class="lg:col-span-5 lg:pb-2">
+          <p data-fade-up class="max-w-md text-sm leading-relaxed text-white/60 sm:text-base">
+            Diseñamos y fabricamos muebles a medida, adaptándonos a las necesidades de cada proyecto.
+            Acompañamos a particulares, arquitectos y empresas constructoras desde la idea inicial
+            hasta la fabricación.
+          </p>
         </div>
-        <div class="rounded-lg border border-neutral-200 bg-neutral-50 p-6 text-sm text-neutral-500">
-          Servicio 3 [A CONFIRMAR]
+      </div>
+
+      <div
+        class="mt-12 flex items-center justify-between border-t border-white/10 pt-5 text-[11px] uppercase tracking-[0.24em] text-white/35 sm:mt-16"
+      >
+        <span>De la idea a la entrega</span>
+        <span class="hidden sm:inline">Diseño · Propuestas · Fabricación</span>
+      </div>
+    </div>
+
+    <!-- Tarjetas apiladas -->
+    <div
+      data-service-stack
+      class="relative mx-auto mt-8 max-w-7xl space-y-5 px-4 pb-20 sm:mt-12 sm:space-y-7 sm:px-6 sm:pb-28"
+    >
+      {
+        servicios.map((servicio, index) => {
+          const theme = cardTheme[servicio.theme];
+          return (
+            <article
+              data-stack-card
+              class="sm:sticky"
+              style={`top:${80 + index * 12}px; z-index:${index + 1};`}
+            >
+              <div
+                data-stack-inner
+                class={`relative overflow-hidden rounded-[28px] border p-6 shadow-[0_40px_90px_-50px_rgba(0,0,0,0.9)] sm:p-10 lg:p-14 ${theme.inner}`}
+              >
+                <div
+                  class={`pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full blur-[90px] ${theme.glow}`}
+                  aria-hidden="true"
+                ></div>
+                <span
+                  class={`pointer-events-none absolute -right-3 -top-10 select-none font-serif text-[9rem] leading-none sm:text-[13rem] ${theme.watermark}`}
+                  aria-hidden="true"
+                >
+                  {servicio.index}
+                </span>
+
+                <div class="relative z-10 grid gap-10 lg:grid-cols-12 lg:items-center">
+                  <div class="lg:col-span-6">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                      <div data-card-reveal class="flex items-center gap-3">
+                        <span class={`h-px w-8 ${theme.line}`}></span>
+                        <span
+                          class={`text-[11px] font-medium uppercase tracking-[0.28em] ${theme.kicker}`}
+                        >
+                          Servicio {servicio.index}
+                        </span>
+                      </div>
+                      <span
+                        data-card-reveal
+                        class={`rounded-full border px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.2em] ${theme.pill}`}
+                      >
+                        {servicio.tag}
+                      </span>
+                    </div>
+
+                    <h3
+                      data-card-reveal
+                      class="mt-7 text-3xl font-medium leading-[1.05] tracking-tight sm:text-4xl lg:text-5xl"
+                    >
+                      {servicio.titleLead}{" "}
+                      <span class={`font-serif italic ${theme.accent}`}>{servicio.titleAccent}</span>
+                    </h3>
+
+                    <p
+                      data-card-reveal
+                      class={`mt-5 max-w-lg text-sm leading-relaxed sm:text-base ${theme.description}`}
+                    >
+                      {servicio.description}
+                    </p>
+
+                    <ul data-card-reveal class="mt-6 flex flex-wrap gap-2">
+                      {servicio.tags.map((tag) => (
+                        <li
+                          class={`rounded-full border px-3 py-1 text-[10px] uppercase tracking-[0.15em] ${theme.pill}`}
+                        >
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+
+                    <a
+                      data-card-reveal
+                      href="#contacto"
+                      class={`group/cta mt-8 inline-flex items-center gap-3 rounded-full border px-5 py-2.5 text-[11px] font-semibold uppercase tracking-wider transition ${theme.cta}`}
+                    >
+                      Consultar este servicio
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        class="h-3.5 w-3.5 transition-transform duration-300 group-hover/cta:translate-x-1"
+                        aria-hidden="true"
+                      >
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+                      </svg>
+                    </a>
+                  </div>
+
+                  <div data-card-reveal class="lg:col-span-6">
+                    {servicio.index === "01" && (
+                      <div class="relative mx-auto w-full max-w-md">
+                        <svg
+                          viewBox="0 0 440 340"
+                          fill="none"
+                          class="relative h-auto w-full text-sand/80"
+                          aria-hidden="true"
+                        >
+                          <defs>
+                            <pattern
+                              id="blueprint-grid"
+                              width="24"
+                              height="24"
+                              patternUnits="userSpaceOnUse"
+                            >
+                              <path
+                                d="M24 0H0V24"
+                                stroke="currentColor"
+                                stroke-width="0.5"
+                                stroke-opacity="0.12"
+                              />
+                            </pattern>
+                          </defs>
+                          <rect width="440" height="340" fill="url(#blueprint-grid)" />
+
+                          <g
+                            stroke="currentColor"
+                            stroke-width="1.4"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <rect data-draw x="150" y="70" width="190" height="200" rx="2" />
+                            <path data-draw d="M245 70v200M150 150h190M150 190h95M150 230h95" />
+                            <path data-draw d="M166 110h14M166 188h10M166 228h10M304 110h14" />
+                          </g>
+
+                          <g
+                            stroke="currentColor"
+                            stroke-width="1"
+                            stroke-linecap="round"
+                            stroke-opacity="0.55"
+                          >
+                            <path data-draw d="M150 46h190M150 40v12M340 40v12" />
+                            <path data-draw d="M124 70v200M118 70h12M118 270h12" />
+                            <path data-draw d="M150 292h190M150 286v12M340 286v12" />
+                          </g>
+
+                          <g stroke="currentColor" stroke-width="1" stroke-opacity="0.3">
+                            <path d="M150 270l-6 6M340 270l6 6M150 70l-6-6M340 70l6-6" />
+                          </g>
+
+                          <g
+                            stroke="currentColor"
+                            stroke-width="1"
+                            stroke-linecap="round"
+                            stroke-opacity="0.5"
+                          >
+                            <circle data-draw cx="340" cy="250" r="22" />
+                            <path data-draw d="M318 250h44M340 228v44" stroke-opacity="0.3" />
+                          </g>
+                        </svg>
+                      </div>
+                    )}
+
+                    {servicio.index === "02" && (
+                      <div
+                        data-proposal
+                        class="group/proposal relative mx-auto aspect-[4/3] w-full max-w-md overflow-hidden rounded-2xl border border-ink/10 bg-white/30"
+                      >
+                        <svg
+                          viewBox="0 0 440 340"
+                          fill="none"
+                          class="relative h-full w-full text-brown"
+                          aria-hidden="true"
+                        >
+                          <defs>
+                            <pattern
+                              id="proposal-grid"
+                              width="28"
+                              height="28"
+                              patternUnits="userSpaceOnUse"
+                            >
+                              <path
+                                d="M28 0H0V28"
+                                stroke="currentColor"
+                                stroke-width="0.6"
+                                stroke-opacity="0.07"
+                              />
+                            </pattern>
+                          </defs>
+                          <rect width="440" height="340" fill="url(#proposal-grid)" />
+
+                          <g transform="translate(-48.4 -37.4) scale(1.22)">
+                          <!-- Hoja posterior -->
+                          <g transform="rotate(-8 218 168)">
+                            <g class="sheet sheet-back">
+                              <rect
+                                data-draw
+                                x="120"
+                                y="94"
+                                width="196"
+                                height="148"
+                                rx="3"
+                                stroke="currentColor"
+                                stroke-opacity="0.22"
+                                stroke-width="1.2"
+                              />
+                            </g>
+                          </g>
+
+                          <!-- Hoja intermedia -->
+                          <g transform="rotate(-4 219 162)">
+                            <g class="sheet sheet-mid">
+                              <rect
+                                data-draw
+                                x="114"
+                                y="82"
+                                width="210"
+                                height="160"
+                                rx="3"
+                                fill="var(--color-cream)"
+                                fill-opacity="0.65"
+                                stroke="currentColor"
+                                stroke-opacity="0.32"
+                                stroke-width="1.2"
+                              />
+                            </g>
+                          </g>
+
+                          <!-- Lámina frontal: propuesta -->
+                          <g transform="rotate(2 216 156)">
+                            <g class="sheet sheet-front">
+                              <rect
+                                x="104"
+                                y="64"
+                                width="224"
+                                height="184"
+                                rx="3"
+                                fill="var(--color-cream)"
+                                stroke="currentColor"
+                                stroke-opacity="0.45"
+                                stroke-width="1.2"
+                              />
+
+                              <text
+                                x="120"
+                                y="79"
+                                fill="currentColor"
+                                fill-opacity="0.55"
+                                font-size="6.5"
+                                font-weight="500"
+                                letter-spacing="2.2"
+                              >
+                                PROPUESTA
+                              </text>
+                              <text
+                                x="312"
+                                y="79"
+                                fill="currentColor"
+                                fill-opacity="0.35"
+                                font-size="6"
+                                letter-spacing="1.4"
+                                text-anchor="end"
+                              >
+                                ESC. 1:20
+                              </text>
+                              <path
+                                data-draw
+                                d="M120 88h192"
+                                stroke="currentColor"
+                                stroke-opacity="0.2"
+                                stroke-width="1"
+                              />
+
+                              <!-- Elevación del mueble -->
+                              <g
+                                stroke="currentColor"
+                                stroke-width="1.2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-opacity="0.6"
+                              >
+                                <rect data-draw x="152" y="116" width="132" height="102" />
+                                <path data-draw d="M218 116v92" />
+                                <path data-draw d="M218 152h66" stroke-opacity="0.5" />
+                                <path data-draw d="M152 146h66M152 176h66" stroke-opacity="0.5" />
+                                <path data-draw d="M152 208h132" stroke-opacity="0.5" />
+                                <path data-draw d="M177 131h14M177 161h14M225 188v12" />
+                              </g>
+
+                              <!-- Cotas -->
+                              <g
+                                stroke="currentColor"
+                                stroke-width="1"
+                                stroke-linecap="round"
+                                stroke-opacity="0.35"
+                              >
+                                <path data-draw d="M152 104h132M152 100v8M284 100v8" />
+                                <path data-draw d="M140 116v92M136 116h8M136 208h8" />
+                              </g>
+
+                              <!-- Detalle -->
+                              <g
+                                stroke="currentColor"
+                                stroke-width="1"
+                                stroke-linecap="round"
+                                stroke-opacity="0.45"
+                              >
+                                <circle data-draw cx="284" cy="208" r="13" />
+                                <path data-draw d="M271 208h26M284 195v26" stroke-opacity="0.22" />
+                              </g>
+                            </g>
+                          </g>
+                          </g>
+                        </svg>
+                      </div>
+                    )}
+
+                    {servicio.index === "03" && (
+                      <div
+                        data-wood-visual
+                        class="group/wood relative mx-auto aspect-[4/3] w-full max-w-md overflow-hidden rounded-2xl border border-white/10 bg-ink/15"
+                      >
+                        <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_12%,rgba(217,195,165,0.16),transparent_58%)]" />
+
+                        <svg
+                          viewBox="0 0 440 340"
+                          fill="none"
+                          class="relative h-full w-full text-sand/80"
+                          aria-hidden="true"
+                        >
+                          <defs>
+                            <pattern
+                              id="fabrication-grid"
+                              width="28"
+                              height="28"
+                              patternUnits="userSpaceOnUse"
+                            >
+                              <path
+                                d="M28 0H0V28"
+                                stroke="currentColor"
+                                stroke-width="0.6"
+                                stroke-opacity="0.08"
+                              />
+                            </pattern>
+                          </defs>
+                          <rect width="440" height="340" fill="url(#fabrication-grid)" />
+
+                          <!-- Eje de ensamble -->
+                          <path
+                            d="M228 16v310"
+                            stroke="currentColor"
+                            stroke-opacity="0.18"
+                            stroke-width="1"
+                            stroke-dasharray="3 8"
+                          />
+
+                          <!-- Cota vertical -->
+                          <g
+                            stroke="currentColor"
+                            stroke-width="1"
+                            stroke-linecap="round"
+                            stroke-opacity="0.45"
+                          >
+                            <path data-draw d="M96 32v286M90 32h12M90 318h12" />
+                            <path data-draw d="M128 22h202M128 16v12M330 16v12" />
+                          </g>
+
+                          <!-- Tapa superior -->
+                          <g
+                            data-layer
+                            stroke="currentColor"
+                            stroke-width="1.3"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path data-draw d="M128 78 198 34h132l-70 44Z" />
+                            <path data-draw d="M128 78v10h132V78" stroke-opacity="0.75" />
+                            <path data-draw d="M260 78l70-44v10l-70 44" stroke-opacity="0.75" />
+                          </g>
+
+                          <!-- Cuerpo principal -->
+                          <g
+                            data-layer
+                            stroke="currentColor"
+                            stroke-width="1.3"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <rect data-draw x="136" y="136" width="124" height="112" rx="1" />
+                            <path data-draw d="M136 136 204 96h124l-68 40" stroke-opacity="0.8" />
+                            <path data-draw d="M260 136l68-40v112l-68 40" stroke-opacity="0.8" />
+                            <path data-draw d="M136 178h124M136 214h124M198 214v34" stroke-opacity="0.55" />
+                          </g>
+
+                          <!-- Zócalo inferior -->
+                          <g
+                            data-layer
+                            stroke="currentColor"
+                            stroke-width="1.3"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path data-draw d="M144 308 212 268h114l-68 40Z" />
+                            <path data-draw d="M144 308v10h114v-10" stroke-opacity="0.75" />
+                            <path data-draw d="M258 308l68-40v10l-68 40" stroke-opacity="0.75" />
+                          </g>
+
+                          <!-- Puntos de unión -->
+                          <g fill="currentColor" fill-opacity="0.55">
+                            <circle cx="136" cy="136" r="1.8" />
+                            <circle cx="260" cy="136" r="1.8" />
+                            <circle cx="260" cy="248" r="1.8" />
+                          </g>
+
+                          <!-- Detalle ampliado -->
+                          <g
+                            stroke="currentColor"
+                            stroke-width="1"
+                            stroke-linecap="round"
+                            stroke-opacity="0.5"
+                          >
+                            <circle data-draw cx="330" cy="34" r="17" />
+                            <path data-draw d="M317 34h26M330 21v26" stroke-opacity="0.25" />
+                          </g>
+                        </svg>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+
+  <!-- Bloque claro: tipos de cliente -->
+  <div
+    data-client-band
+    class="relative -mt-6 overflow-hidden rounded-t-[1.75rem] bg-cream text-ink sm:-mt-9 sm:rounded-t-[2.5rem]"
+  >
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+      <div
+        data-orb
+        class="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brown/10 blur-[100px]"
+      ></div>
+      <div
+        data-orb
+        class="absolute -left-32 bottom-0 h-80 w-80 rounded-full bg-sand/20 blur-[120px]"
+      ></div>
+      <div
+        class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-ink/10 to-transparent"
+      ></div>
+    </div>
+
+    <div class="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-7">
+          <div data-fade-up class="flex items-center gap-3">
+            <span class="h-px w-10 bg-brown"></span>
+            <span class="text-[11px] font-medium uppercase tracking-[0.28em] text-brown">
+              Para quién trabajamos
+            </span>
+          </div>
+
+          <h3 class="mt-6 text-3xl font-medium leading-[1.08] tracking-tight text-ink sm:text-4xl lg:text-5xl">
+            <span class="block overflow-hidden pb-[0.08em]">
+              <span data-reveal-line class="block will-change-transform">
+                Trabajamos con cada proyecto,
+              </span>
+            </span>
+            <span class="block overflow-hidden pb-[0.08em]">
+              <span data-reveal-line class="block font-serif italic text-brown will-change-transform">
+                sin importar su escala.
+              </span>
+            </span>
+          </h3>
         </div>
+
+        <div class="lg:col-span-5 lg:pb-2">
+          <p data-fade-up class="max-w-md text-sm leading-relaxed text-ink/60 sm:text-base">
+            Nos adaptamos a distintos tipos de clientes y escalas de trabajo, con el mismo nivel de
+            atención en cada etapa del proyecto.
+          </p>
+          <div
+            data-fade-up
+            class="mt-7 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.24em] text-ink/40"
+          >
+            <span>01</span>
+            <span class="h-px w-8 bg-ink/20"></span>
+            <span>03 tipos de proyecto</span>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="relative mt-12 overflow-hidden rounded-[24px] border border-ink/10 bg-white/40 sm:mt-16 sm:rounded-[28px]"
+      >
+        <span
+          data-client-rule
+          aria-hidden="true"
+          class="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-brown/50"
+        ></span>
+
+        <div class="grid md:grid-cols-3">
+          {
+            clientes.map((cliente) => (
+              <article
+                data-client-card
+                class="group relative flex flex-col justify-between overflow-hidden border-b border-ink/10 p-7 transition-colors duration-500 last:border-b-0 hover:bg-white sm:p-9 md:border-b-0 md:border-r md:last:border-r-0"
+              >
+                <span
+                  class="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-brown/[0.06] opacity-0 blur-2xl transition-opacity duration-700 group-hover:opacity-100"
+                  aria-hidden="true"
+                ></span>
+
+                <div class="relative">
+                  <div class="flex items-start justify-between">
+                    <span
+                      class="flex h-12 w-12 items-center justify-center rounded-full border border-ink/10 text-brown transition duration-500 group-hover:-rotate-6 group-hover:border-brown/40 group-hover:bg-brown/[0.04]"
+                    >
+                      {cliente.icon === "building" && (
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.25"
+                          class="h-5 w-5"
+                          aria-hidden="true"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M9 13h.01M9 17h.01M15 9h.01M15 13h.01M15 17h.01"
+                          />
+                        </svg>
+                      )}
+                      {cliente.icon === "compass" && (
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.25"
+                          class="h-5 w-5"
+                          aria-hidden="true"
+                        >
+                          <circle cx="12" cy="12" r="9" />
+                          <path stroke-linecap="round" stroke-linejoin="round" d="m15.5 8.5-2 5-5 2 2-5 5-2Z" />
+                        </svg>
+                      )}
+                      {cliente.icon === "home" && (
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.25"
+                          class="h-5 w-5"
+                          aria-hidden="true"
+                        >
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5 12 3l9 7.5" />
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M5 9.5V21h14V9.5" />
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 21v-6h5v6" />
+                        </svg>
+                      )}
+                    </span>
+
+                    <span
+                      class="font-serif text-[2.2rem] italic leading-none text-ink/10 transition-colors duration-500 group-hover:text-brown/25"
+                    >
+                      {cliente.index}
+                    </span>
+                  </div>
+
+                  <h4 class="mt-8 text-lg font-medium tracking-tight text-ink sm:text-xl">
+                    {cliente.title}
+                  </h4>
+                  <p class="mt-3 text-sm leading-relaxed text-ink/55">{cliente.description}</p>
+                </div>
+
+                <a
+                  href="#contacto"
+                  class="relative mt-10 flex items-center justify-between border-t border-ink/10 pt-5 text-[11px] font-medium uppercase tracking-[0.2em] text-ink/45 transition-colors duration-500 group-hover:border-brown/30 group-hover:text-brown"
+                >
+                  Consultar
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.25"
+                    class="h-3.5 w-3.5 transition-transform duration-500 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </a>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+
+      <div
+        data-fade-up
+        class="mt-10 flex flex-col gap-5 border-t border-ink/10 pt-8 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <p class="text-sm leading-relaxed text-ink/55">Contanos qué espacio querés transformar.</p>
+        <a
+          href="#contacto"
+          class="group inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-brown"
+        >
+          Hablemos de tu proyecto
+          <span
+            class="flex h-9 w-9 items-center justify-center rounded-full border border-ink/15 transition duration-500 group-hover:border-brown group-hover:bg-brown group-hover:text-white"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.25"
+              class="h-3.5 w-3.5 transition-transform duration-500 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
+        </a>
       </div>
     </div>
   </div>
 </section>
+
+<style>
+  [data-wood-visual] {
+    transition:
+      border-color 0.6s ease,
+      box-shadow 0.6s ease;
+  }
+
+  [data-wood-visual]:hover {
+    border-color: rgba(217, 195, 165, 0.22);
+    box-shadow: 0 30px 70px -45px rgba(11, 9, 7, 0.9);
+  }
+
+  [data-proposal] .sheet {
+    transform: translate(0, 0);
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  [data-proposal]:hover .sheet-back {
+    transform: translate(-7px, 6px);
+  }
+
+  [data-proposal]:hover .sheet-mid {
+    transform: translate(-2px, 2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-proposal] .sheet {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import gsap from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isDesktop = window.matchMedia("(min-width: 640px)").matches;
+
+  const roots = document.querySelectorAll<HTMLElement>("[data-services-root]");
+
+  roots.forEach((root) => {
+    const darkBlock = root.querySelector<HTMLElement>("[data-services-dark]");
+    const clientBand = root.querySelector<HTMLElement>("[data-client-band]");
+    const cards = root.querySelectorAll<HTMLElement>("[data-stack-card]");
+
+    if (prefersReducedMotion) return;
+
+    const revealBlock = (trigger: HTMLElement | null) => {
+      if (!trigger) return;
+
+      const lines = trigger.querySelectorAll<HTMLElement>("[data-reveal-line]");
+      const fades = trigger.querySelectorAll<HTMLElement>("[data-fade-up]");
+      const clientCards = trigger.querySelectorAll<HTMLElement>("[data-client-card]");
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger,
+          start: "top 72%",
+          once: true,
+        },
+      });
+
+      if (lines.length > 0) {
+        tl.from(
+          lines,
+          {
+            yPercent: 120,
+            duration: 1.1,
+            ease: "power3.out",
+            stagger: 0.12,
+          },
+          0
+        );
+      }
+
+      if (fades.length > 0) {
+        tl.from(
+          fades,
+          {
+            y: 24,
+            opacity: 0,
+            duration: 0.9,
+            ease: "power2.out",
+            stagger: 0.12,
+            clearProps: "all",
+          },
+          0.1
+        );
+      }
+
+      if (clientCards.length > 0) {
+        tl.from(
+          clientCards,
+          {
+            y: 40,
+            opacity: 0,
+            duration: 0.8,
+            ease: "power2.out",
+            stagger: 0.12,
+            clearProps: "all",
+          },
+          0.3
+        );
+      }
+    };
+
+    revealBlock(darkBlock);
+    revealBlock(clientBand);
+
+    cards.forEach((card, index) => {
+      const inner = card.querySelector<HTMLElement>("[data-stack-inner]");
+      const reveals = card.querySelectorAll<HTMLElement>("[data-card-reveal]");
+      const drawEls = card.querySelectorAll<SVGGeometryElement>("[data-draw]");
+
+      if (reveals.length > 0) {
+        gsap.from(reveals, {
+          y: 34,
+          opacity: 0,
+          duration: 0.8,
+          ease: "power2.out",
+          stagger: 0.1,
+          clearProps: "all",
+          scrollTrigger: {
+            trigger: card,
+            start: "top 82%",
+            once: true,
+          },
+        });
+      }
+
+      if (drawEls.length > 0) {
+        drawEls.forEach((element) => {
+          const length = element.getTotalLength();
+          gsap.set(element, { strokeDasharray: length, strokeDashoffset: length });
+        });
+
+        gsap.to(drawEls, {
+          strokeDashoffset: 0,
+          duration: 1.4,
+          stagger: 0.08,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: card,
+            start: "top 70%",
+            once: true,
+          },
+        });
+      }
+
+      // Ensamble: las piezas llegan desde afuera hasta su posición
+      const layers = card.querySelectorAll<SVGGElement>("[data-layer]");
+
+      if (layers.length > 0) {
+        gsap.fromTo(
+          layers,
+          { y: (index: number) => (index - (layers.length - 1) / 2) * 34 },
+          {
+            y: 0,
+            duration: 1.5,
+            ease: "power3.out",
+            stagger: 0.1,
+            scrollTrigger: {
+              trigger: card,
+              start: "top 72%",
+              once: true,
+            },
+          }
+        );
+      }
+
+      if (!isDesktop || index === cards.length - 1 || !inner) return;
+
+      gsap.to(inner, {
+        scale: 0.94,
+        ease: "none",
+        transformOrigin: "top center",
+        scrollTrigger: {
+          trigger: cards[index + 1],
+          start: "top 55%",
+          end: "top 12%",
+          scrub: 0.5,
+        },
+      });
+    });
+
+    // Trazo superior del panel de clientes
+    const clientRule = root.querySelector<HTMLElement>("[data-client-rule]");
+
+    if (clientRule) {
+      gsap.fromTo(
+        clientRule,
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          duration: 1.6,
+          ease: "power3.inOut",
+          scrollTrigger: {
+            trigger: clientRule,
+            start: "top 88%",
+            once: true,
+          },
+        }
+      );
+    }
+
+    // Deriva lenta de las luces ambientales
+    const orbs = root.querySelectorAll<HTMLElement>("[data-orb]");
+    orbs.forEach((orb, index) => {
+      gsap.to(orb, {
+        y: index % 2 === 0 ? 34 : -26,
+        x: index % 2 === 0 ? 18 : -14,
+        duration: 7 + index * 1.5,
+        ease: "sine.inOut",
+        yoyo: true,
+        repeat: -1,
+      });
+    });
+
+    window.addEventListener("load", () => ScrollTrigger.refresh());
+  });
+</script>
